@@ -1,11 +1,11 @@
 export const SKILL_GROUPS = [
   {
     key: 'backend',
-    skills: ['Java', 'Spring Boot', 'MySQL', 'PostgreSQL', 'PHP', 'Laravel', 'Firebase'],
+    skills: ['Java', 'Spring Boot', 'MySQL', 'PostgreSQL', 'Prisma', 'PHP', 'Laravel', 'Firebase'],
   },
   {
     key: 'frontend',
-    skills: ['React', 'JavaScript', 'Tailwind CSS', 'Vite', 'HTML', 'CSS'],
+    skills: ['React', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'Vite', 'HTML', 'CSS', 'Flutter', 'Dart'],
   },
   {
     key: 'tools',

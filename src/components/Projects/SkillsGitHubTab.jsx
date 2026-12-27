@@ -1,12 +1,18 @@
-import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+import { motion, useInView } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { FaGithub } from 'react-icons/fa'
 import { SKILL_GROUPS } from '../../data/skills'
 import { SKILL_ICONS } from '../Skills/skillIcons'
 import { useLanguage } from '../../hooks/useLanguage'
+import { GITHUB_USERNAME } from '../../data/projects'
+import {
+  GITHUB_FALLBACK_WEEKS,
+  GITHUB_TOTAL_LAST_YEAR,
+} from '../../data/githubFallback'
+import PixelArt from '../Pixel/PixelArt'
+import { ART_PALETTES, PATTERNS } from '../Pixel/pixelArtData'
 
-const GITHUB_USERNAME = 'Nhazz07'
 const GITHUB_REPOS_URL = `https://github.com/${GITHUB_USERNAME}?tab=repositories`
 
 const LANGUAGE_COLORS = {
@@ -20,56 +26,50 @@ const LANGUAGE_COLORS = {
   'C++': '#38bdf8',
   SQL: '#67e8f9',
   Dart: '#22d3ee',
+  Luau: '#00A2FF',
 }
 
 const FALLBACK_REPOS = [
   {
+    id: 'edunity',
+    name: 'Edunity',
+    language: 'TypeScript',
+    description: 'Free study-circle and learning community · React + Spring Boot',
+    html_url: 'https://github.com/sumpanha/Edunity',
+    pushed_at: '2026-12-27T01:51:31Z',
+  },
+  {
+    id: 'homerental',
+    name: 'HomeRental',
+    language: 'JavaScript',
+    description: 'Full-stack rental marketplace · React + Express + Prisma',
+    html_url: 'https://github.com/sumpanha/HomeRental',
+    pushed_at: '2026-12-27T01:43:20Z',
+  },
+  {
     id: 'cambank',
     name: 'CamBank_Backend',
     language: 'Java',
-    description: 'Java & Spring Boot banking backend service',
-    html_url: 'https://github.com/Nhazz07',
+    description: 'Spring Boot core banking backend with double-entry ledger',
+    html_url: 'https://github.com/sumpanha/CamBank_Backend',
+    pushed_at: '2026-12-24T12:13:55Z',
   },
   {
-    id: 'ecommerce',
-    name: 'ecommerce-fullstack',
+    id: 'fx-remittance',
+    name: 'fx-remittance-microservice',
     language: 'Java',
-    description: 'Full-stack e-commerce web application',
-    html_url: 'https://github.com/Nhazz07',
-  },
-  {
-    id: 'reiatsu',
-    name: 'Reiatsu-Project',
-    language: 'JavaScript',
-    description: 'Live anime catalogue using the Jikan API',
-    html_url: 'https://github.com/Nhazz07/Reiatsu-Project',
+    description: 'FX remittance microservice with ledger-service module',
+    html_url: 'https://github.com/sumpanha/fx-remittance-microservice',
+    pushed_at: '2026-12-26T14:33:36Z',
   },
 ]
 
-const FALLBACK_WEEKS = Array.from({ length: 28 }, (_, w) =>
-  Array.from({ length: 7 }, (_, d) => ({
-    date: '',
-    count: 0,
-    level:
-      (w * 3 + d * 5) % 9 === 0
-        ? 4
-        : (w + d) % 5 === 0
-          ? 3
-          : (w * 2 + d) % 4 === 0
-            ? 2
-            : (w + d) % 3 === 0
-              ? 1
-              : 0,
-  }))
-)
-
-// Dark-mode harmonized Midnight -> Cobalt -> Sky -> Icy Cyan ramp
-const LEVEL_COLORS = [
-  'bg-white/[0.06]',
-  'bg-[#1e3a8a]',
-  'bg-[#2563eb]',
-  'bg-[#38bdf8]',
-  'bg-[#67e8f9]',
+const LEVEL_STYLES = [
+  { background: 'var(--surface-3)' },
+  { background: 'color-mix(in srgb, var(--accent) 32%, var(--surface-2))' },
+  { background: 'color-mix(in srgb, var(--accent) 55%, var(--surface-2))' },
+  { background: 'var(--accent)' },
+  { background: 'var(--accent-strong)' },
 ]
 
 function groupIntoWeeks(days, maxWeeks = 28) {
@@ -104,15 +104,20 @@ function SkillsGitHubTab() {
   const repeatedSkills = [...allSkills, ...allSkills]
 
   const [repos, setRepos] = useState(FALLBACK_REPOS)
-  const [weeks, setWeeks] = useState(FALLBACK_WEEKS)
-  const [totalContributions, setTotalContributions] = useState(null)
+  const [weeks, setWeeks] = useState(GITHUB_FALLBACK_WEEKS)
+  const [totalContributions, setTotalContributions] = useState(
+    GITHUB_TOTAL_LAST_YEAR,
+  )
+
+  const graphRef = useRef(null)
+  const graphInView = useInView(graphRef, { once: true, amount: 0.2 })
 
   useEffect(() => {
     const controller = new AbortController()
 
     fetch(
       `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=10`,
-      { signal: controller.signal }
+      { signal: controller.signal },
     )
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
@@ -121,7 +126,7 @@ function SkillsGitHubTab() {
           (r) =>
             !r.fork &&
             !r.archived &&
-            r.name.toLowerCase() !== GITHUB_USERNAME.toLowerCase()
+            r.name.toLowerCase() !== GITHUB_USERNAME.toLowerCase(),
         )
         const picked = (ownRepos.length >= 3 ? ownRepos : data).slice(0, 4)
         if (picked.length > 0) setRepos(picked)
@@ -130,16 +135,22 @@ function SkillsGitHubTab() {
 
     fetch(
       `https://github-contributions-api.jogruber.de/v4/${GITHUB_USERNAME}?y=last`,
-      { signal: controller.signal }
+      { signal: controller.signal },
     )
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        if (Array.isArray(data?.contributions) && data.contributions.length > 0) {
+        if (
+          Array.isArray(data?.contributions) &&
+          data.contributions.length > 0
+        ) {
           setWeeks(groupIntoWeeks(data.contributions, 28))
           const total =
             typeof data.total?.lastYear === 'number'
               ? data.total.lastYear
-              : data.contributions.reduce((sum, item) => sum + (item.count || 0), 0)
+              : data.contributions.reduce(
+                  (sum, item) => sum + (item.count || 0),
+                  0,
+                )
           setTotalContributions(total)
         }
       })
@@ -150,22 +161,26 @@ function SkillsGitHubTab() {
 
   return (
     <div className="space-y-8">
-      {/* 2x2 Categorized Colorful Skills Cards (Dark Glass) */}
+      {/* 2x2 Categorized Skills Inventory */}
       <div className="grid gap-5 md:grid-cols-2">
         {SKILL_GROUPS.map((group, idx) => (
           <motion.div
             key={group.key}
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 32, scale: 0.98 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.4, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
-            className="rounded-2xl border border-white/10 bg-[#0d1526]/85 p-5 shadow-[0_12px_32px_rgba(0,0,0,0.35)] backdrop-blur-sm transition-colors hover:border-[#38bdf8]/40"
+            transition={{
+              duration: 0.4,
+              delay: idx * 0.06,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="surface-card p-5 hover:border-[var(--accent)]"
           >
             <div className="mb-4 flex items-center justify-between">
-              <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#38bdf8]">
+              <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent-strong)]">
                 {t(`skills.categories.${group.key}`)}
               </h3>
-              <span className="font-mono text-[11px] text-slate-500">
+              <span className="font-mono text-[11px] text-[var(--text-subtle)]">
                 {group.skills.length}
               </span>
             </div>
@@ -174,24 +189,38 @@ function SkillsGitHubTab() {
               {group.skills.map((skill) => {
                 const tech = SKILL_ICONS[skill]
                 const Icon = tech?.icon
+                const iconColor =
+                  tech?.color && tech.color !== 'currentColor'
+                    ? tech.color
+                    : 'var(--text-strong)'
 
                 return (
                   <span
                     key={skill}
-                    className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-slate-200 transition-all hover:-translate-y-0.5 hover:border-[#38bdf8]/45 hover:bg-white/[0.08]"
+                    tabIndex={0}
+                    className="inventory-slot text-xs font-medium text-[var(--text)] outline-none focus-visible:border-[var(--accent)]"
                   >
-                    {Icon && (
-                      <Icon
-                        size={15}
-                        style={
-                          tech.color === 'currentColor'
-                            ? { color: '#f8fafc' }
-                            : { color: tech.color }
-                        }
-                        aria-hidden="true"
-                      />
-                    )}
+                    <span className="inventory-icon" style={{ color: iconColor }}>
+                      {Icon ? (
+                        <Icon size={16} aria-hidden="true" />
+                      ) : (
+                        <PixelArt
+                          pattern={PATTERNS.server}
+                          palette={ART_PALETTES.server}
+                          width={16}
+                        />
+                      )}
+                    </span>
                     <span>{skill}</span>
+
+                    <span className="inventory-tip">
+                      <span className="pixel-tooltip">
+                        <span className="pixel-tooltip-title">{skill}</span>
+                        <span className="pixel-tooltip-meta">
+                          {t(`skills.categories.${group.key}`)}
+                        </span>
+                      </span>
+                    </span>
                   </span>
                 )
               })}
@@ -200,8 +229,16 @@ function SkillsGitHubTab() {
         ))}
       </div>
 
-      {/* Smooth Running Languages & Tools Marquee (Dark Glass, pauses on hover) */}
-      <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0d1526]/80 py-4 backdrop-blur-sm">
+      {/* Running Languages & Tools Marquee */}
+      <div
+        className="surface-card relative overflow-hidden py-4"
+        style={{
+          maskImage:
+            'linear-gradient(90deg, transparent, black 5%, black 95%, transparent)',
+          WebkitMaskImage:
+            'linear-gradient(90deg, transparent, black 5%, black 95%, transparent)',
+        }}
+      >
         <div className="animate-marquee flex w-max items-center gap-7">
           {repeatedSkills.map((skill, idx) => {
             const tech = SKILL_ICONS[skill]
@@ -210,54 +247,49 @@ function SkillsGitHubTab() {
             return (
               <div
                 key={`${skill}-${idx}`}
-                className="flex shrink-0 items-center gap-2 text-slate-200"
+                className="flex shrink-0 items-center gap-2 text-[var(--text)]"
               >
                 <Icon
                   size={20}
-                  style={
-                    tech.color === 'currentColor'
-                      ? { color: '#f8fafc' }
-                      : { color: tech.color }
-                  }
+                  style={{
+                    color:
+                      tech.color === 'currentColor'
+                        ? 'var(--text-strong)'
+                        : tech.color,
+                  }}
                   aria-hidden="true"
                 />
-                <span className="font-mono text-xs font-medium text-slate-300">
+                <span className="font-mono text-xs font-medium text-[var(--text)]">
                   {skill}
                 </span>
-                <span aria-hidden="true" className="ml-4 text-[10px] text-[#38bdf8]/60">
+                <span
+                  aria-hidden="true"
+                  className="ml-4 text-[10px] text-[var(--accent)]"
+                >
                   ✦
                 </span>
               </div>
             )
           })}
         </div>
-
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-linear-to-r from-[#0d1526] via-[#0d1526]/85 to-transparent"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-linear-to-l from-[#0d1526] via-[#0d1526]/85 to-transparent"
-        />
       </div>
 
-      {/* Real Live GitHub Contribution Graph + Live Repositories (Dark Glass) */}
+      {/* Live GitHub Contribution Graph + Repos */}
       <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0, y: 36, scale: 0.98 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
         viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className="rounded-2xl border border-white/10 bg-[#0d1526]/85 p-6 shadow-[0_14px_38px_rgba(0,0,0,0.4)] backdrop-blur-sm"
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        className="surface-card p-6"
       >
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <FaGithub size={19} className="text-white" aria-hidden="true" />
-            <h3 className="font-display text-base font-bold text-white">
+            <FaGithub size={19} className="text-[var(--text-strong)]" aria-hidden="true" />
+            <h3 className="font-display text-base font-bold text-[var(--text-strong)]">
               {t('repos.title')}
             </h3>
-            <span className="inline-flex items-center gap-1 rounded-full border border-[#67e8f9]/30 bg-[#67e8f9]/10 px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#67e8f9]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#67e8f9] shadow-[0_0_6px_#67e8f9]" />
+            <span className="inline-flex items-center gap-1 rounded-md border border-[var(--accent)] bg-[var(--accent-soft)] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--accent-strong)]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
               {t('repos.active')}
             </span>
           </div>
@@ -266,7 +298,7 @@ function SkillsGitHubTab() {
             href={GITHUB_REPOS_URL}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1 rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 font-mono text-xs font-medium text-slate-200 transition-colors hover:border-[#38bdf8]/50 hover:text-[#67e8f9]"
+            className="btn-pixel-secondary px-3.5 py-1.5 font-mono text-xs"
           >
             <span>
               {t('repos.viewAll')} (@{GITHUB_USERNAME})
@@ -277,8 +309,8 @@ function SkillsGitHubTab() {
 
         <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
           {/* Contribution Graph */}
-          <div className="rounded-xl border border-white/10 bg-[#080d17]/80 p-4 lg:col-span-6">
-            <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-slate-400">
+          <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-4 lg:col-span-6">
+            <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-[var(--text-muted)]">
               <span>
                 {totalContributions !== null
                   ? `${totalContributions} ${t('repos.contributions')}`
@@ -286,15 +318,24 @@ function SkillsGitHubTab() {
               </span>
               <div className="flex items-center gap-1 text-[10px]">
                 <span>Less</span>
-                {LEVEL_COLORS.map((cls, idx) => (
-                  <span key={idx} className={`h-2.5 w-2.5 rounded-[2px] ${cls}`} />
+                {LEVEL_STYLES.map((levelStyle, idx) => (
+                  <span
+                    key={idx}
+                    className="h-2.5 w-2.5 rounded-[2px]"
+                    style={levelStyle}
+                  />
                 ))}
                 <span>More</span>
               </div>
             </div>
 
-            <div className="overflow-x-auto pb-0.5">
-              <div className="flex w-max min-w-full justify-between gap-[3px]">
+            <div className="overflow-x-auto pb-0.5 no-scrollbar">
+              <div
+                ref={graphRef}
+                className={`flex w-max min-w-full justify-between gap-[3px] ${
+                  graphInView ? 'gh-built' : ''
+                }`}
+              >
                 {weeks.map((week, wIdx) => (
                   <div key={wIdx} className="flex flex-col gap-[3px]">
                     {week.map((day, dIdx) => (
@@ -305,9 +346,11 @@ function SkillsGitHubTab() {
                             ? `${day.count} contributions on ${day.date}`
                             : undefined
                         }
-                        className={`h-[10px] w-[10px] rounded-[2px] transition-transform hover:scale-125 ${
-                          LEVEL_COLORS[Math.min(day.level || 0, 4)]
-                        }`}
+                        className="gh-cell h-[10px] w-[10px] rounded-[2px] transition-transform hover:scale-125"
+                        style={{
+                          ...LEVEL_STYLES[Math.min(day.level || 0, 4)],
+                          '--i': wIdx * 7 + dIdx,
+                        }}
                       />
                     ))}
                   </div>
@@ -317,10 +360,12 @@ function SkillsGitHubTab() {
           </div>
 
           {/* Live Recent Repos */}
-          <div className="divide-y divide-white/10 lg:col-span-6">
+          <div className="divide-y divide-[var(--border)] lg:col-span-6">
             {repos.map((repo) => {
               const langColor = LANGUAGE_COLORS[repo.language] || '#94a3b8'
-              const updatedLabel = formatShortDate(repo.pushed_at || repo.updated_at)
+              const updatedLabel = formatShortDate(
+                repo.pushed_at || repo.updated_at,
+              )
 
               return (
                 <a
@@ -331,19 +376,19 @@ function SkillsGitHubTab() {
                   className="group block py-2.5 transition-colors first:pt-0 last:pb-0"
                 >
                   <div className="flex items-baseline justify-between gap-3">
-                    <span className="truncate font-mono text-xs text-slate-500">
+                    <span className="truncate font-mono text-xs text-[var(--text-subtle)]">
                       {GITHUB_USERNAME} /{' '}
-                      <strong className="font-semibold text-white transition-colors group-hover:text-[#67e8f9]">
+                      <strong className="font-semibold text-[var(--text-strong)] transition-colors group-hover:text-[var(--accent-strong)]">
                         {repo.name}
                       </strong>
                     </span>
                     <ArrowUpRight
                       size={14}
-                      className="shrink-0 text-slate-500 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#67e8f9]"
+                      className="shrink-0 text-[var(--text-subtle)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent-strong)]"
                       aria-hidden="true"
                     />
                   </div>
-                  <div className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-slate-400">
+                  <div className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-[var(--text-muted)]">
                     {repo.language && (
                       <span className="inline-flex items-center gap-1.5 font-mono text-[11px]">
                         <span
@@ -355,7 +400,9 @@ function SkillsGitHubTab() {
                       </span>
                     )}
                     {repo.language && (repo.description || updatedLabel) && (
-                      <span aria-hidden="true" className="text-slate-600">·</span>
+                      <span aria-hidden="true" className="text-[var(--text-subtle)]">
+                        ·
+                      </span>
                     )}
                     <span className="line-clamp-1">
                       {repo.description ||

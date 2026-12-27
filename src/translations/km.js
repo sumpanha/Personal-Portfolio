@@ -24,8 +24,58 @@ const km = {
     titleLine1: 'បង្កើតប្រព័ន្ធ',
     titleAccent: 'Backend រឹងមាំ',
     titleLine2: 'និងបទពិសោធន៍ Web ស្អាត។',
-    subtitle: 'Sum Panha — អ្នកអភិវឌ្ឍ Java, Spring Boot, Oracle/MySQL និង React។',
+    subtitle: 'Sum Panha — អ្នកអភិវឌ្ឍ Java, Spring Boot, Oracle/PostgreSQL និង React។',
     scrollHint: 'អូសចុះក្រោមដើម្បីស្វែងយល់',
+    ctaProjects: 'មើលគម្រោង',
+    ctaContact: 'ទាក់ទងខ្ញុំ',
+    replayName: 'សាងសង់ឈ្មោះឡើងវិញពីប្លុក',
+    steveBuilder: 'Steve កំពុងសាងសង់ឈ្មោះពីប្លុក',
+  },
+  theme: {
+    day: 'ថ្ងៃ',
+    night: 'យប់',
+    switchToNight: 'ប្តូរទៅរបៀបយប់',
+    switchToDay: 'ប្តូរទៅរបៀបថ្ងៃ',
+  },
+  sound: {
+    on: 'បើកសំឡេង',
+    off: 'បិទសំឡេង',
+    enable: 'បើកបទពិសោធន៍សំឡេង',
+    disable: 'បិទបទពិសោធន៍សំឡេង',
+  },
+  inventory: {
+    item: 'វត្ថុក្នុងកាតប្រមូល',
+    category: 'ប្រភេទ',
+    collected: 'បានប្រមូល',
+  },
+  companion: {
+    label: 'ឆ្មាជំនួយ Pixel',
+    pet: 'ឱបឆ្មា Pixel',
+    sleeping: 'កំពុងគេង',
+    hint: 'មកលេងសួស្តី',
+  },
+  achievements: {
+    unlocked: 'បានសម្រេចសមិទ្ធផល',
+    firstVisit: {
+      title: 'ដំណើរទស្សនាដំបូង',
+      description: 'សួស្តីពិភពលោក!',
+    },
+    projectExplorer: {
+      title: 'អ្នកស្វែងយល់គម្រោងទាំងអស់',
+      description: 'អ្នកបានបើកគម្រោងទាំងអស់ក្នុងបញ្ជី។',
+    },
+    catWhisperer: {
+      title: 'អ្នកនិយាយជាមួយឆ្មា',
+      description: 'អ្នកបានចុចលើឆ្មា Pixel ប្រាំដង។',
+    },
+    journeyComplete: {
+      title: 'បញ្ចប់ដំណើរ',
+      description: 'អ្នកបានដល់ចុងបញ្ចប់នៃដំណើរផ្សងព្រេង។',
+    },
+    nightOwl: {
+      title: 'បក្សីយប់',
+      description: 'អ្នកបានប្តូរពិភពលោកទៅរបៀបយប់។',
+    },
   },
   about: {
     hi: 'សួស្តី ខ្ញុំឈ្មោះ',
@@ -37,8 +87,9 @@ const km = {
     openInNewTab: 'បើកក្នុងផ្ទាំងថ្មី',
     resumeModalTitle: 'Sum Panha — ប្រវត្តិរូប (PDF)',
     mangaAlt: 'Sum Panha នៅហាងសៀវភៅ Manga',
+    photoCaption: 'ខ្ញុំនៅចន្លោះធ្នើរម៉ាង់ហ្គា — ភ្នំពេញ',
     bio:
-      'ក្នុងនាមជានិស្សិតវិស្វកម្មសូហ្វវែរឆ្នាំទី២ នៅសាកលវិទ្យាល័យ Limkokwing ភ្នំពេញ ខ្ញុំផ្តោតលើការបង្កើត Backend API ជាមួយ Java, Spring Boot, Oracle និង MySQL ព្រមទាំងកម្មវិធី React ស្អាតៗ — និងជាស្ថាបនិក Edunity ដែលជាគេហទំព័រអនុញ្ញាតឱ្យសិស្ស-និស្សិតរៀនសូត្រគ្រប់យ៉ាងដោយឥតគិតថ្លៃ។',
+      'ក្នុងនាមជានិស្សិតវិស្វកម្មសូហ្វវែរឆ្នាំទី៣ នៅសាកលវិទ្យាល័យ Limkokwing ភ្នំពេញ ខ្ញុំបង្កើត Backend API ជាមួយ Java, Spring Boot, Oracle និង PostgreSQL ព្រមទាំង React និង TypeScript — និងជាអ្នកអភិវឌ្ឍន៍ចម្បងនៃគម្រោង Startup Edunity ដែលជាសហគមន៍សិក្សា និងក្រុមរៀនឥតគិតថ្លៃសម្រាប់សិស្ស-និស្សិតកម្ពុជា។',
     copy: 'ចម្លង',
     copied: 'បានចម្លង',
   },
@@ -164,8 +215,8 @@ const km = {
       },
       {
         org: 'Edunity',
-        role: 'ស្ថាបនិក និងអ្នកអភិវឌ្ឍចម្បង',
-        detail: 'បង្កើតគេហទំព័រ និងសហគមន៍សិក្សា Edunity ដែលសិស្ស-និស្សិតអាចរៀនគ្រប់យ៉ាងដោយឥតគិតថ្លៃ',
+        role: 'អ្នកអភិវឌ្ឍន៍ចម្បង (Lead Developer)',
+        detail: 'អ្នកអភិវឌ្ឍន៍ចម្បងនៃគម្រោង Startup Edunity (ReanCircle) ដែលជាសហគមន៍សិក្សា និងក្រុមរៀនឥតគិតថ្លៃសម្រាប់សិស្ស-និស្សិតកម្ពុជា',
         period: '2025 – បច្ចុប្បន្ន',
         projectCategory: 'fullstack',
       },
@@ -185,12 +236,12 @@ const km = {
       {
         id: 'projects',
         label: 'គម្រោង',
-        count: '៧ គម្រោង',
+        count: '៩ គម្រោង',
       },
       {
         id: 'skills',
         label: 'ជំនាញ និង GitHub',
-        count: '២៣ ឧបករណ៍ · ទិន្នន័យផ្ទាល់',
+        count: '២៧ ឧបករណ៍ · ទិន្នន័យផ្ទាល់',
       },
     ],
   },
@@ -220,82 +271,105 @@ const km = {
       backend: 'Backend',
       fullstack: 'Full Stack',
       frontend: 'Frontend',
+      mobile: 'Mobile',
     },
     statuses: {
       live: 'ផ្ទាល់',
       backend: 'Backend',
       fullstack: 'Full Stack',
+      frontend: 'Frontend',
+      mobile: 'Mobile',
       inProgress: 'កំពុងធ្វើ',
     },
     items: {
       edunity: {
-        title: 'Edunity',
+        title: 'Edunity (ReanCircle)',
         description:
-          'គេហទំព័រ និងសហគមន៍សិក្សាដោយឥតគិតថ្លៃដែលខ្ញុំបានបង្កើតឡើង ដើម្បីឱ្យសិស្ស-និស្សិតអាចរៀនសូត្រគ្រប់យ៉ាងដោយមិនគិតថ្លៃ។',
+          'សហគមន៍សិក្សា និងក្រុមរៀនឥតគិតថ្លៃសម្រាប់សិស្ស-និស្សិតកម្ពុជា — Frontend React + TypeScript ជាមួយ Spring Boot API។',
         highlights: [
-          'បង្កើតឡើងដើម្បីឱ្យធនធានសិក្សាមានគុណភាពអាចចូលរៀនបានដោយឥតគិតថ្លៃសម្រាប់សិស្សគ្រប់រូប',
-          'សហគមន៍សិក្សាបើកទូលាយសម្រាប់ចែករំលែកមេរៀន និងការសិក្សារួមគ្នា',
-          'ដាក់ដំណើរការផ្ទាល់លើ Vercel ជាមួយកូដប្រភពលើ GitHub (ReanCircle-Community)',
+          'React 19 + TypeScript SPA មាន i18next EN/KH, Zustand និង STOMP realtime messaging',
+          'Spring Boot 3.4 / Java 21 API មាន JWT + refresh tokens, TOTP 2FA, Google/Facebook sign-in និង OpenAPI docs',
+          'ស្វែងរកដៃគូរៀន, study circles, groups, សារឯកជន, notifications និង Cloudinary uploads — deploy លើ Vercel',
         ],
       },
       'bank-system': {
-        title: 'ប្រព័ន្ធគ្រប់គ្រងធនាគារ',
+        title: 'CamBank — Core Banking Backend',
         description:
-          'ប្រព័ន្ធគណនីធនាគារ ដាក់ប្រាក់ ផ្ទេរប្រាក់ និងកំណត់ត្រាប្រតិបត្តិការដោយ Java សម្រាប់ជាមូលដ្ឋានសេវាកម្ម Spring Boot & Oracle។',
+          'Spring Boot core banking backend គ្រប់គ្រង organization, customer accounts, double-entry ledger និង teller transactions។',
         highlights: [
-          'ផ្ទៀងផ្ទាត់សមតុល្យ និងការផ្ទេរប្រាក់តាមគោលការណ៍ ACID',
-          'រក្សាកំណត់ត្រាប្រតិបត្តិការដាក់ និងដកប្រាក់សម្រាប់ត្រួតពិនិត្យ',
-          'រចនាស្រទាប់ OOP Service ស្អាតសម្រាប់ពង្រីកជា Spring Boot REST API',
+          'Java 21 + Spring Boot 4.1.2 ជាមួយ Spring Web MVC, Data JPA/Hibernate និង Spring Security + JWT',
+          'Deposit, withdraw, transfer និង reversal ជាមួយ double-entry ledger និង idempotency checks',
+          'រចនាសម្ព័ន្ធ domain-layered (controller → service → repository → entity → dto → mapper) និង Oracle + Flyway migrations',
         ],
       },
-      'ecommerce-store': {
-        title: 'គេហទំព័រ E-Commerce Full-Stack',
+      homerental: {
+        title: 'HomeRental',
         description:
-          'ហាងអនឡាញពេញលេញ មានការស្វែងរកទំនិញ កន្ត្រកទំនិញ ការចូលគណនី និងដំណើរការបញ្ជាទិញ។',
+          'Rental marketplace ពេញលេញសម្រាប់អ្នកជួលស្វែងរកផ្ទះ, កក់មើល និងដាក់ពាក្យ ខណៈម្ចាស់ផ្ទះ និង admin គ្រប់គ្រងប្រព័ន្ធ។',
         highlights: [
-          'ប្រព័ន្ធពេញលេញភ្ជាប់ផ្ទាំងហាង Responsive ទៅកាន់ Relational Database',
-          'ប្រព័ន្ធគណនី កន្ត្រកទំនិញ និងដំណើរការបញ្ជាទិញច្បាស់លាស់',
-          'REST API សម្រាប់ផលិតផល ស្តុក និងការបញ្ជាទិញជាមួយការគ្រប់គ្រងកំហុស',
+          'React 19 + Vite + Tailwind CSS v4 ជាមួយ workspace សម្រាប់ tenant, landlord និង admin',
+          'Node.js + Express API ប្រើ JWT, bcrypt, Zod validation, Helmet និង rate limiting',
+          'PostgreSQL 18 + Prisma ORM និង AI assistant ស្វែងរក listings ពី server-side',
+        ],
+      },
+      'fx-remittance': {
+        title: 'FX Remittance Microservice',
+        description:
+          'Java microservice សម្រាប់ FX remittance ជាមួយ Spring Boot ledger-service module និង Docker Compose។',
+        highlights: [
+          'Spring Boot ledger-service មាន Wallet, LedgerEntry, IdempotencyRecord និង Flyway SQL migrations',
+          'Create-wallet និង transfer DTOs ដោយប្រើ PostgreSQL',
+          'Docker Compose ជាមួយ PostgreSQL init scripts សម្រាប់ local development',
+        ],
+      },
+      'life-khmer': {
+        title: 'LifeKhmer Mobile App',
+        description:
+          'កម្មវិធី LifeKhmer ពេញលេញមាន Flutter mobile client និង Spring Boot REST API ជាមួយ PostgreSQL + Flyway។',
+        highlights: [
+          'Flutter / Dart mobile client មាន feature-first architecture, routing និង localisation',
+          'Spring Boot 4.1.2 / Java 21 API port 8090 ជាមួយ PostgreSQL និង Flyway V1–V11',
+          'មាន documentation សម្រាប់ JWT refresh/session, API integration map និង implementation audits',
         ],
       },
       'solar-system': {
-        title: 'ប្រព័ន្ធទិដ្ឋភាពទូទៅនៃប្រព័ន្ធព្រះអាទិត្យ',
+        title: 'Solaris 3D — Interactive Solar System Explorer',
         description:
-          'កម្មវិធីបង្ហាញរូបភាពអន្តរកម្មដែលស្វែងយល់ពីគន្លងភព ភពនានា និងទិន្នន័យប្រព័ន្ធព្រះអាទិត្យក្នុងពេលជាក់ស្តែង។',
+          'កម្មវិធីស្វែងយល់ប្រព័ន្ធព្រះអាទិត្យ 3D ជាមួយគន្លងពិត, ទិន្នន័យភព, Learn, Compare និង Quiz — បង្កើតដោយ Three.js, GSAP និង Vite។',
         highlights: [
-          'ការធ្វើត្រាប់តាមគន្លងគោចរអន្តរកម្ម ជាមួយការកំណត់ល្បឿន និងការពង្រីក-បង្រួមតាមតម្រូវការ',
-          'ព័ត៌មានលម្អិតអំពីភពនីមួយៗ រួមមានម៉ាស សមាសធាតុបរិយាកាស និងចំនួនព្រះចន្ទ',
-          'ផ្ទាំងប្រើប្រាស់បែបងងឹត (Dark-mode) ដែលបត់បែនតាមគ្រប់ទំហំអេក្រង់ សម្រាប់ការរុករកយ៉ាងរលូនទាំងលើកុំព្យូទ័រ និងទូរស័ព្ទ',
+          'Three.js 3D scene ជាមួយ texture-generation script និងគន្លង Keplerian ពិត',
+          'Explore, Compare, Learn និង Quiz ជាមួយ planetary data និង ephemeris controls',
+          'GSAP motion, orbit paths និង astronomy UI — deploy ផ្ទាល់លើ Vercel',
         ],
       },
       reiatsu: {
-        title: 'Reiatsu',
+        title: 'Reiatsu — Anime Discovery Platform',
         description:
-          'គេហទំព័រកាតាឡុក Anime ទាញទិន្នន័យផ្ទាល់ពី Jikan REST API មានការស្វែងរក និងតម្រងប្រភេទរឿង។',
+          'វេទិកាស្វែងរក Anime ទំនើបសម្រាប់មើល trending, top-rated, គ្រប់គ្រង watchlist និងស្វែងរកចំណងជើងរាប់ពាន់តាម Jikan API។',
         highlights: [
-          'ភ្ជាប់ Jikan v4 REST API ផ្ទាល់ ជាមួយការស្វែងរករហ័ស',
-          'ផ្ទាំងកាតបង្ហាញព័ត៌មានរឿង ពិន្ទុ និងតួអង្គ Responsive',
-          'ដាក់ដំណើរការផ្ទាល់លើ Vercel ជាមួយល្បឿនលឿន',
+          'Jikan v4 REST API ផ្ទាល់សម្រាប់ trending, top-rated, search និង genre filtering',
+          'Watchlist និង favorites ជាមួយ anime catalogue និង detail views ឆ្លើយតបលើគ្រប់អេក្រង់',
+          'Deploy ផ្ទាល់នៅ reiatsu-project.vercel.app ជាមួយ React + Tailwind CSS',
         ],
       },
-      'hotel-db': {
-        title: 'Database កក់បន្ទប់សណ្ឋាគារ',
+      'ecommerce-store': {
+        title: 'Anime E-Commerce Full-Stack',
         description:
-          'ការរចនា Schema MySQL តាមស្តង់ដារ 3NF និងម៉ូឌុល Java សម្រាប់គ្រប់គ្រងភ្ញៀវ បន្ទប់ និងការកក់។',
+          'វេទិកា e-commerce anime ជាមួយ Spring Boot 4 / Java 21 backend និង React 19 + Tailwind CSS storefront។',
         highlights: [
-          'តារាងតាមស្តង់ដារ 3NF កាត់បន្ថយទិន្នន័យស្ទួន',
-          'កំណត់ Primary/Foreign Key តឹងរ៉ឹងរវាងភ្ញៀវ បន្ទប់ និងការកក់',
-          'SQL Queries ការពារការកក់បន្ទប់ជាន់ថ្ងៃគ្នា',
+          'Controllers សម្រាប់ products, cart, orders, payments, refunds, returns, coupons, reviews និង wishlists',
+          'Spring Boot 4.1.2 ជាមួយ JPA, PostgreSQL + Flyway, H2 dev profile និង springdoc OpenAPI',
+          'React 19 + Vite + Tailwind CSS v4 ជាមួយ Axios និង React Router',
         ],
       },
-      'student-system': {
-        title: 'ផ្ទាំងគ្រប់គ្រងនិស្សិត',
+      'course-enrollment': {
+        title: 'Course Enrollment Microservice',
         description:
-          'Interface ដោយ React សម្រាប់គ្រប់គ្រងប្រវត្តិនិស្សិត ការចុះឈ្មោះមុខវិជ្ជា និងស្វែងរកកំណត់ត្រាសិក្សា។',
+          'Student-service Spring Boot microservice ជាមួយ Gradle ផ្តល់ REST API សម្រាប់ student records, validation និង error handling។',
         highlights: [
-          'បញ្ជីនិស្សិតដែលអាចស្វែងរក និងចម្រោះស្ថានភាពបានភ្លាមៗ',
-          'តារាង និងទម្រង់បញ្ចូលទិន្នន័យដោយ Tailwind CSS',
-          'រចនាស្រទាប់ API Client ត្រៀមភ្ជាប់ជាមួយ Spring Boot Backend',
+          'REST endpoints ក្រោម /api/students សម្រាប់ list, get, create, update និង delete',
+          'DTO + mapper layer និង global exception handling សម្រាប់ duplicate emails និង missing students',
+          'Repository និង service abstractions ជាមួយ Spring Data JPA និង Gradle',
         ],
       },
     },

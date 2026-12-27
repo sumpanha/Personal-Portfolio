@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { ArrowUpRight, FileDown, X } from 'lucide-react'
 import Resume from '../../assets/resume/SUMPANHA.pdf'
 import { useLanguage } from '../../hooks/useLanguage'
+import { startSmoothScroll, stopSmoothScroll } from '../../utils/smoothScroll'
 
 function ResumeModal({ isOpen, onClose }) {
   const { t } = useLanguage()
@@ -16,12 +17,14 @@ function ResumeModal({ isOpen, onClose }) {
     if (!isOpen) return
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+    stopSmoothScroll()
     const onKeyDown = (e) => {
       if (e.key === 'Escape') onCloseRef.current()
     }
     window.addEventListener('keydown', onKeyDown)
     return () => {
       document.body.style.overflow = previousOverflow
+      startSmoothScroll()
       window.removeEventListener('keydown', onKeyDown)
     }
   }, [isOpen])
@@ -34,16 +37,16 @@ function ResumeModal({ isOpen, onClose }) {
       aria-modal="true"
       aria-labelledby="resume-modal-title"
       onClick={onClose}
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 p-4 sm:p-6"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-[var(--modal-overlay)] p-4 backdrop-blur-sm sm:p-6"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative flex w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#0f172a] p-4 text-white shadow-2xl sm:p-6"
+        className="relative flex w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 text-[var(--text)] shadow-[var(--shadow-strong)] sm:p-6"
       >
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3.5">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-3.5">
           <h3
             id="resume-modal-title"
-            className="font-display text-base font-semibold text-white sm:text-lg"
+            className="font-display text-base font-semibold text-[var(--text-strong)] sm:text-lg"
           >
             {t('about.resumeModalTitle')}
           </h3>
@@ -53,7 +56,7 @@ function ResumeModal({ isOpen, onClose }) {
               href={Resume}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-white/35 hover:text-white"
+              className="btn-pixel-secondary px-3.5 py-1.5 text-xs"
             >
               <span>{t('about.openInNewTab')}</span>
               <ArrowUpRight size={13} aria-hidden="true" />
@@ -62,7 +65,7 @@ function ResumeModal({ isOpen, onClose }) {
             <a
               href={Resume}
               download="SUMPANHA.pdf"
-              className="inline-flex items-center gap-1.5 rounded-full bg-cobalt px-4 py-1.5 text-xs font-medium text-white shadow-[0_4px_14px_rgba(37,99,235,0.35)] transition-colors hover:bg-cobalt-hover"
+              className="btn-pixel px-4 py-1.5 text-xs"
             >
               <FileDown size={13} aria-hidden="true" />
               <span>{t('about.downloadPdf')}</span>
@@ -72,14 +75,17 @@ function ResumeModal({ isOpen, onClose }) {
               type="button"
               onClick={onClose}
               aria-label={t('accessibility.closeModal')}
-              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/15 text-slate-300 transition-colors hover:border-white/35 hover:text-white"
+              className="icon-button flex h-8 w-8 cursor-pointer items-center justify-center rounded-full"
             >
               <X size={16} />
             </button>
           </div>
         </div>
 
-        <div className="h-[74vh] w-full overflow-hidden rounded-xl border border-white/10 bg-white">
+        <div
+          data-lenis-prevent
+          className="h-[74vh] w-full overflow-hidden rounded-xl border border-[var(--border)] bg-white"
+        >
           <iframe
             src={`${Resume}#view=FitH&navpanes=0`}
             title={t('about.resumeModalTitle')}
@@ -88,7 +94,7 @@ function ResumeModal({ isOpen, onClose }) {
         </div>
       </div>
     </div>,
-    document.body
+    document.body,
   )
 }
 

@@ -1,18 +1,36 @@
-import { motion, useScroll, useSpring } from 'framer-motion'
+import { useRef, useState } from 'react'
+import { useMotionValueEvent, useScroll } from 'framer-motion'
+
+const BLOCK_COUNT = 32
 
 function ScrollProgress() {
   const { scrollYProgress } = useScroll()
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 150,
-    damping: 28,
-    restDelta: 0.001,
+  const [built, setBuilt] = useState(1)
+  const lastBuiltRef = useRef(1)
+
+  useMotionValueEvent(scrollYProgress, 'change', (value) => {
+    const next = Math.max(1, Math.min(BLOCK_COUNT, Math.ceil(value * BLOCK_COUNT)))
+    if (next !== lastBuiltRef.current) {
+      lastBuiltRef.current = next
+      setBuilt(next)
+    }
   })
 
   return (
-    <motion.div
-      style={{ scaleX }}
-      className="fixed inset-x-0 top-0 z-[60] h-[2.5px] origin-left bg-linear-to-r from-cobalt via-[#38bdf8] to-[#67e8f9]"
-    />
+    <div className="world-progress" aria-hidden="true">
+      {Array.from({ length: BLOCK_COUNT }, (_, index) => (
+        <span
+          key={index}
+          className={`world-progress-block pixel-block-grass ${
+            index < built ? 'is-built' : 'is-pending'
+          }`}
+          style={{
+            height: `${7 + ((index * 5) % 3) * 2}px`,
+            transitionDelay: `${(index % 4) * 12}ms`,
+          }}
+        />
+      ))}
+    </div>
   )
 }
 

@@ -2,16 +2,28 @@ import { motion } from 'framer-motion'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import ProjectVisual from './ProjectVisual'
 import { useLanguage } from '../../hooks/useLanguage'
+import PixelArt from '../Pixel/PixelArt'
+import { ART_PALETTES, PATTERNS } from '../Pixel/pixelArtData'
 
 const STATUS_STYLES = {
-  live: 'border-[#67e8f9]/35 bg-[#67e8f9]/10 text-[#67e8f9]',
-  backend: 'border-[#3b82f6]/40 bg-[#2563eb]/15 text-[#93c5fd]',
-  fullstack: 'border-[#38bdf8]/35 bg-[#0284c7]/15 text-[#7dd3fc]',
-  inProgress: 'border-white/15 bg-white/[0.06] text-slate-300',
+  live: 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-strong)]',
+  backend: 'border-[var(--border-strong)] bg-[var(--sky-soft)] text-[var(--sky)]',
+  fullstack: 'border-[var(--border-strong)] bg-[var(--surface-2)] text-[var(--text)]',
+  frontend: 'border-[var(--border-strong)] bg-[var(--surface-2)] text-[var(--text)]',
+  mobile: 'border-[var(--border-strong)] bg-[var(--gold-soft)] text-[var(--gold)]',
+  inProgress: 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-muted)]',
+}
+
+const CATEGORY_ART = {
+  backend: { pattern: PATTERNS.server, palette: ART_PALETTES.server },
+  fullstack: { pattern: PATTERNS.layers, palette: ART_PALETTES.layers },
+  frontend: { pattern: PATTERNS.monitor, palette: ART_PALETTES.monitor },
+  mobile: { pattern: PATTERNS.monitor, palette: ART_PALETTES.monitor },
 }
 
 function ProjectCard({
   index = 0,
+  category,
   title,
   description,
   year,
@@ -26,40 +38,91 @@ function ProjectCard({
 }) {
   const { t } = useLanguage()
   const hasAnyLink = Boolean(demo || github)
+  const art = CATEGORY_ART[category] || CATEGORY_ART.backend
+  const inventoryId = `INV-${String(index + 1).padStart(2, '0')}`
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 38, scale: 0.96 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.42, delay: Math.min(index * 0.05, 0.25), ease: [0.22, 1, 0.36, 1] }}
-      className="group flex h-full flex-col rounded-2xl border border-white/10 bg-[#0d1526]/85 p-4 shadow-[0_12px_36px_rgba(0,0,0,0.4)] backdrop-blur-sm transition-all duration-200 hover:-translate-y-1.5 hover:border-[#38bdf8]/45 hover:shadow-[0_20px_48px_rgba(37,99,235,0.2)]"
+      transition={{
+        duration: 0.55,
+        delay: Math.min(index * 0.06, 0.3),
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      className="mc-project-card group"
     >
-      {/* Clickable visual preview */}
-      <button
-        type="button"
-        onClick={onOpenDetails}
-        aria-label={`${title} — ${t(`projects.${detailLabelKey || 'details'}`)}`}
-        className="relative mb-4 block h-40 w-full cursor-pointer overflow-hidden rounded-xl border border-white/10 bg-[#080d17] text-left focus-visible:outline-2 focus-visible:outline-cobalt"
-      >
-        <ProjectVisual
-          visual={visual}
-          image={image}
-          alt={`${title} ${t('projects.previewAlt')}`}
-        />
-      </button>
+      {/* Pixel corner rivets + bottom grass ledge */}
+      <span aria-hidden="true" className="mc-card-corner mc-card-corner--tl" />
+      <span aria-hidden="true" className="mc-card-corner mc-card-corner--tr" />
+      <span aria-hidden="true" className="mc-card-corner mc-card-corner--bl" />
+      <span aria-hidden="true" className="mc-card-corner mc-card-corner--br" />
+      <span aria-hidden="true" className="mc-card-turf" />
+
+      {/* Preview + collected inventory item icon */}
+      <div className="relative mb-4">
+        <button
+          type="button"
+          onClick={onOpenDetails}
+          aria-label={`${title} — ${t(`projects.${detailLabelKey || 'details'}`)}`}
+          className="mc-preview-frame cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+        >
+          <ProjectVisual
+            visual={visual}
+            image={image}
+            alt={`${title} ${t('projects.previewAlt')}`}
+          />
+          <span className="mc-preview-meta" aria-hidden="true">
+            {inventoryId} · {t(`projects.filters.${category}`)}
+          </span>
+        </button>
+
+        <motion.span
+          initial={{ opacity: 0, scale: 0.3, y: 8 }}
+          whileInView={{ opacity: 1, scale: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{
+            type: 'spring',
+            stiffness: 320,
+            damping: 16,
+            delay: Math.min(index * 0.06 + 0.12, 0.45),
+          }}
+          className="absolute -left-2 -top-2 z-30 inline-flex"
+        >
+          <button
+            type="button"
+            onClick={onOpenDetails}
+            aria-label={`${title} — ${t('inventory.item')}`}
+            className="inventory-slot inventory-slot--icon h-11 w-11 cursor-pointer"
+          >
+            <span className="inventory-icon">
+              <PixelArt pattern={art.pattern} palette={art.palette} width={24} />
+            </span>
+            <span className="inventory-tip inventory-tip--left">
+              <span className="pixel-tooltip pixel-tooltip--left">
+                <span className="pixel-tooltip-title">{title}</span>
+                <span className="pixel-tooltip-meta">
+                  {t('inventory.collected')} · {year}
+                  {status ? ` · ${t(`projects.statuses.${status}`)}` : ''}
+                </span>
+              </span>
+            </span>
+          </button>
+        </motion.span>
+      </div>
 
       {/* Title + Year / Status */}
       <div className="flex items-start justify-between gap-2.5">
-        <h3 className="font-display text-base font-bold leading-snug text-white">
+        <h3 className="font-display text-base font-bold leading-snug text-[var(--text-strong)]">
           {title}
         </h3>
 
         <div className="flex shrink-0 items-center gap-1.5">
-          <span className="font-mono text-[11px] text-slate-400">{year}</span>
+          <span className="font-mono text-[11px] text-[var(--text-muted)]">{year}</span>
           {status && (
             <span
-              className={`rounded-full border px-2 py-0.5 font-mono text-[10px] font-medium ${
+              className={`mc-status-badge ${
                 STATUS_STYLES[status] || STATUS_STYLES.backend
               }`}
             >
@@ -70,31 +133,28 @@ function ProjectCard({
       </div>
 
       {/* Description */}
-      <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-300">
+      <p className="mt-2 flex-1 text-sm leading-relaxed text-[var(--text-muted)]">
         {description}
       </p>
 
       {/* Stack Pills */}
       <div className="mt-3.5 flex flex-wrap gap-1.5">
         {tech.map((item) => (
-          <span
-            key={item}
-            className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[11px] text-slate-300 transition-colors group-hover:border-[#38bdf8]/30"
-          >
+          <span key={item} className="mc-tech-chip">
             {item}
           </span>
         ))}
       </div>
 
-      {/* Clean Footer Links */}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3.5 text-xs font-medium">
+      {/* Footer Links */}
+      <div className="mc-card-footer text-xs font-semibold">
         <div className="flex items-center gap-3">
           {demo && (
             <a
               href={demo}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-0.5 text-[#67e8f9] transition-colors hover:text-white"
+              className="inline-flex items-center gap-0.5 text-[var(--accent-strong)] transition-colors hover:text-[var(--text-strong)]"
             >
               <span>{t('projects.liveDemo')}</span>
               <ArrowUpRight size={13} aria-hidden="true" />
@@ -106,7 +166,7 @@ function ProjectCard({
               href={github}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-0.5 text-slate-300 transition-colors hover:text-white"
+              className="inline-flex items-center gap-0.5 text-[var(--text)] transition-colors hover:text-[var(--accent-strong)]"
             >
               <span>{t('projects.code')}</span>
               <ArrowUpRight size={13} aria-hidden="true" />
@@ -114,7 +174,7 @@ function ProjectCard({
           )}
 
           {!hasAnyLink && (
-            <span className="font-mono text-[11px] font-normal text-slate-500">
+            <span className="font-mono text-[11px] font-normal text-[var(--text-subtle)]">
               {t('projects.privateRepo')}
             </span>
           )}
@@ -123,14 +183,10 @@ function ProjectCard({
         <button
           type="button"
           onClick={onOpenDetails}
-          className="inline-flex cursor-pointer items-center gap-1 text-slate-200 transition-colors hover:text-[#67e8f9]"
+          className="mc-details-btn cursor-pointer"
         >
           <span>{t(`projects.${detailLabelKey || 'details'}`)}</span>
-          <ArrowRight
-            size={13}
-            className="transition-transform group-hover:translate-x-0.5"
-            aria-hidden="true"
-          />
+          <ArrowRight size={13} aria-hidden="true" />
         </button>
       </div>
     </motion.article>

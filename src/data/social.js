@@ -4,7 +4,7 @@ import { FaGithub, FaLinkedinIn, FaTiktok } from 'react-icons/fa'
 export const CONTACT_EMAIL = 'sumpanha1460@gmail.com'
 
 export const SOCIAL_LINKS = [
-  { label: 'GitHub', href: 'https://github.com/Nhazz07', icon: FaGithub, external: true },
+  { label: 'GitHub', href: 'https://github.com/sumpanha', icon: FaGithub, external: true },
   {
     label: 'LinkedIn',
     href: 'https://www.linkedin.com/in/sum-panha-8092a1423/',

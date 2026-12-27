@@ -18,7 +18,7 @@
   border: 0;
   padding: 12px 8px;
   background: transparent;
-  color: #e2e8f0;
+  color: var(--text, #e2e8f0);
   cursor: pointer;
   border-radius: 24px;
   -webkit-tap-highlight-color: transparent;
@@ -171,7 +171,7 @@
   font-family: var(--font-mono);
   font-size: 9px;
   letter-spacing: 0.16em;
-  color: #9caec6;
+  color: var(--text-muted, #9caec6);
   text-transform: uppercase;
 }
 
@@ -183,13 +183,13 @@
   margin-top: 9px;
   min-height: 36px;
   padding: 7px 14px;
-  border: 1px solid var(--spirit-border, #67e8f92e);
-  border-radius: 999px;
-  background: var(--spirit-badge-bg, #10334b66);
-  color: var(--spirit-accent-soft, #9aeefa);
+  border: 1px solid var(--accent, #67e8f92e);
+  border-radius: 0.55rem;
+  background: var(--accent-soft, #10334b66);
+  color: var(--accent-strong, #9aeefa);
   font-size: 11px;
-  font-weight: 500;
-  box-shadow: 0 6px 20px var(--spirit-glow, transparent);
+  font-weight: 600;
+  box-shadow: 0 2px 0 var(--accent, transparent);
   transition:
     background 0.35s ease,
     border-color 0.35s ease,
@@ -223,7 +223,7 @@
 
   .spirit-trigger:hover .spirit-enter {
     transform: translateY(-1px);
-    border-color: var(--spirit-border-strong, #67e8f972);
+    border-color: var(--accent-strong, #67e8f972);
   }
 }
 

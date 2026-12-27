@@ -24,8 +24,58 @@ const en = {
     titleLine1: 'Building reliable',
     titleAccent: 'backend systems',
     titleLine2: '& clean web experiences.',
-    subtitle: 'Sum Panha — Java, Spring Boot, Oracle/MySQL & React Developer.',
+    subtitle: 'Sum Panha — Java, Spring Boot, Oracle/PostgreSQL & React Developer.',
     scrollHint: 'Scroll to explore',
+    ctaProjects: 'View Projects',
+    ctaContact: 'Get in Touch',
+    replayName: 'Rebuild the name from blocks',
+    steveBuilder: 'Steve is building the name from blocks',
+  },
+  theme: {
+    day: 'Day',
+    night: 'Night',
+    switchToNight: 'Switch to night mode',
+    switchToDay: 'Switch to day mode',
+  },
+  sound: {
+    on: 'Sound on',
+    off: 'Sound off',
+    enable: 'Enable sound effects',
+    disable: 'Disable sound effects',
+  },
+  inventory: {
+    item: 'Inventory item',
+    category: 'Category',
+    collected: 'Collected',
+  },
+  companion: {
+    label: 'Pixel cat companion',
+    pet: 'Pet the pixel cat',
+    sleeping: 'Sleeping',
+    hint: 'Say hi',
+  },
+  achievements: {
+    unlocked: 'Achievement Unlocked',
+    firstVisit: {
+      title: 'First Visit',
+      description: 'Hello, World!',
+    },
+    projectExplorer: {
+      title: 'Explore All Projects',
+      description: 'You opened every project in the inventory.',
+    },
+    catWhisperer: {
+      title: 'Cat Whisperer',
+      description: 'You clicked the pixel cat five times.',
+    },
+    journeyComplete: {
+      title: 'Journey Complete',
+      description: 'You reached the end of the adventure.',
+    },
+    nightOwl: {
+      title: 'Night Owl',
+      description: 'You switched the world to night mode.',
+    },
   },
   about: {
     hi: "Hi, I'm",
@@ -37,8 +87,9 @@ const en = {
     openInNewTab: 'Open in New Tab',
     resumeModalTitle: 'Sum Panha — Resume (PDF)',
     mangaAlt: 'Sum Panha browsing manga shelves',
+    photoCaption: 'Me in the manga aisle — Phnom Penh',
     bio:
-      'As a Year 2 Software Engineering student at Limkokwing University in Phnom Penh, I focus on building reliable backend APIs with Java, Spring Boot, Oracle & MySQL alongside clean React web applications — and founded Edunity, a free learning platform where students can learn everything for free.',
+      'As a Year 3 Software Engineering student at Limkokwing University in Phnom Penh, I build backend APIs with Java, Spring Boot, Oracle & PostgreSQL alongside React and TypeScript frontends — and I am the Lead Developer of Edunity, a free study-circle and learning community startup for Cambodian students.',
     copy: 'Copy',
     copied: 'Copied',
   },
@@ -158,14 +209,14 @@ const en = {
       {
         org: 'Java & Spring Boot Projects',
         role: 'Backend Developer',
-        detail: 'REST APIs, JWT auth, Oracle/MySQL ledgers & layered architecture',
+        detail: 'REST APIs, JWT auth, Oracle/PostgreSQL ledgers & layered architecture',
         period: '2026 – Present',
         projectCategory: 'backend',
       },
       {
         org: 'Edunity',
-        role: 'Founder & Lead Developer',
-        detail: 'Founded a free student learning platform & community where students can learn everything for free',
+        role: 'Lead Developer',
+        detail: 'Lead Developer of Edunity (ReanCircle), a free study-circle and learning community startup for Cambodian students',
         period: '2025 – Present',
         projectCategory: 'fullstack',
       },
@@ -185,12 +236,12 @@ const en = {
       {
         id: 'projects',
         label: 'Projects',
-        count: '7 builds',
+        count: '9 builds',
       },
       {
         id: 'skills',
         label: 'Skills & GitHub',
-        count: '23 tools · live stats',
+        count: '27 tools · live stats',
       },
     ],
   },
@@ -220,82 +271,105 @@ const en = {
       backend: 'Backend',
       fullstack: 'Full Stack',
       frontend: 'Frontend',
+      mobile: 'Mobile',
     },
     statuses: {
       live: 'Live',
       backend: 'Backend',
       fullstack: 'Full Stack',
+      frontend: 'Frontend',
+      mobile: 'Mobile',
       inProgress: 'WIP',
     },
     items: {
       edunity: {
-        title: 'Edunity',
+        title: 'Edunity (ReanCircle)',
         description:
-          'A free student learning website and community I founded so students can explore courses, study resources, and learn everything for free.',
+          'A free study-circle and learning community for Cambodian students — React + TypeScript frontend with a Spring Boot API.',
         highlights: [
-          'Founded to make quality learning resources freely accessible for every student',
-          'Open community learning hub built around structured study resources and collaboration',
-          'Deployed live on Vercel with open-source codebase maintained on GitHub (ReanCircle-Community)',
+          'React 19 + TypeScript SPA with i18next EN/KH support, Zustand state and STOMP realtime messaging',
+          'Spring Boot 3.4 / Java 21 API with JWT + refresh tokens, TOTP 2FA, Google/Facebook sign-in and OpenAPI docs',
+          'Study partner discovery, circles, groups, private messaging, notifications and Cloudinary uploads — deployed live on Vercel',
         ],
       },
       'bank-system': {
-        title: 'Bank Management System',
+        title: 'CamBank — Core Banking Backend',
         description:
-          'Core banking accounts, deposits, transfers & transaction ledger built in Java as groundwork for Spring Boot & Oracle banking services.',
+          'Spring Boot core banking backend covering organisation setup, customer accounts, double-entry ledger accounting and teller transactions.',
         highlights: [
-          'Account validation and transfer logic designed around ACID balance integrity',
-          'Structured transaction ledger keeping an auditable deposit/withdrawal history',
-          'Clean OOP service layer structured for Spring Boot REST controller expansion',
+          'Java 21 + Spring Boot 4.1.2 with Spring Web MVC, Data JPA/Hibernate and Spring Security + JWT',
+          'Deposits, withdrawals, transfers and reversals backed by a double-entry ledger and idempotency checks',
+          'Domain-layered packages (controller → service → repository → entity → dto → mapper) with Oracle + Flyway migrations',
         ],
       },
-      'ecommerce-store': {
-        title: 'Full-Stack E-Commerce',
+      homerental: {
+        title: 'HomeRental',
         description:
-          'Online storefront, category search, persistent shopping cart, user authentication, and order checkout pipeline.',
+          'Full-stack rental marketplace where renters discover moderated homes, schedule viewings and apply while landlords and admins manage the platform.',
         highlights: [
-          'End-to-end flow connecting responsive storefront views to a relational database',
-          'Authentication, cart state persistence, and structured order checkout workflow',
-          'RESTful product, inventory, and order APIs with explicit error handling',
+          'React 19 + Vite + Tailwind CSS v4 frontend with tenant, landlord and admin workspaces',
+          'Node.js + Express API using JWT, bcrypt, Zod validation, Helmet and rate limiting',
+          'PostgreSQL 18 + Prisma ORM, plus an AI assistant that searches live listings server-side',
+        ],
+      },
+      'fx-remittance': {
+        title: 'FX Remittance Microservice',
+        description:
+          'Java microservice repository for FX remittance processing with a dedicated Spring Boot ledger-service module and Docker Compose infrastructure.',
+        highlights: [
+          'Spring Boot ledger-service with Wallet, LedgerEntry and IdempotencyRecord entities plus Flyway SQL migrations',
+          'Create-wallet and transfer request/response DTOs backed by PostgreSQL',
+          'Docker Compose setup with PostgreSQL init scripts for local development',
+        ],
+      },
+      'life-khmer': {
+        title: 'LifeKhmer Mobile App',
+        description:
+          'Full-stack LifeKhmer app with a Flutter mobile client and a Spring Boot REST API backed by PostgreSQL + Flyway.',
+        highlights: [
+          'Flutter / Dart mobile client with feature-first architecture, routing and localisation',
+          'Spring Boot 4.1.2 / Java 21 API on port 8090 with PostgreSQL and Flyway migrations V1–V11',
+          'Documented JWT refresh/session behaviour, API integration map and implementation audits',
         ],
       },
       'solar-system': {
-        title: 'Solar Overview System',
+        title: 'Solaris 3D — Interactive Solar System Explorer',
         description:
-          'Interactive visualization exploring planetary orbits, celestial bodies, and real-time solar system telemetry.',
+          'Interactive 3D solar system explorer with real orbital periods, planet data, learning, comparison and quiz modes — built with Three.js, GSAP and Vite.',
         highlights: [
-          'Interactive orbital simulations with adjustable playback speeds and zoom controls',
-          'Detailed planetary profiles covering mass, atmospheric composition, and moon counts',
-          'Responsive dark-mode UI designed for smooth exploration across desktop and mobile',
+          'Three.js 3D scene with a custom texture-generation script and real Keplerian orbits',
+          'Explore, compare, learn and quiz modes with live planetary data and ephemeris controls',
+          'GSAP-powered motion, orbit paths and responsive astronomy UI — deployed live on Vercel',
         ],
       },
       reiatsu: {
-        title: 'Reiatsu',
+        title: 'Reiatsu — Anime Discovery Platform',
         description:
-          'Anime catalogue pulling live series, ratings, and character data from the Jikan REST API with search and genre filtering.',
+          'Modern anime discovery platform to explore trending series, track top-rated anime, manage a personal watchlist and search thousands of titles via the Jikan API.',
         highlights: [
-          'Live Jikan v4 REST API integration with instant search and pagination',
-          'Responsive catalogue cards for series metadata, scores, and characters',
-          'Deployed live on Vercel with fast client-side navigation',
+          'Live Jikan v4 REST API integration for trending, top-rated, search and genre filtering',
+          'Personal watchlist and favorites with responsive anime catalogue and detail views',
+          'Deployed live at reiatsu-project.vercel.app with a fast React + Tailwind CSS frontend',
         ],
       },
-      'hotel-db': {
-        title: 'Hotel Booking Database',
+      'ecommerce-store': {
+        title: 'Anime E-Commerce Full-Stack',
         description:
-          'Normalized 3NF MySQL schema and Java module handling guest records, room inventory, and conflict-free reservations.',
+          'Anime e-commerce platform with a Spring Boot 4 / Java 21 backend and a React 19 + Tailwind CSS storefront.',
         highlights: [
-          'Third Normal Form (3NF) tables eliminating duplicate guest and room records',
-          'Strict primary and foreign key constraints across guests, rooms, and bookings',
-          'Parameterized SQL queries designed to prevent overlapping booking dates',
+          'Domain controllers for products, cart, orders, payments, refunds, returns, coupons, reviews and wishlists',
+          'Spring Boot 4.1.2 with JPA, PostgreSQL + Flyway migrations, H2 dev profile and springdoc OpenAPI',
+          'React 19 + Vite + Tailwind CSS v4 frontend using Axios and React Router',
         ],
       },
-      'student-system': {
-        title: 'Student Management UI',
+      'course-enrollment': {
+        title: 'Course Enrollment Microservice',
         description:
-          'Responsive React interface for managing student profiles, course enrollments, and searchable academic records.',
+          'Gradle-based Spring Boot student-service microservice exposing a REST API for student records, validation and centralised error handling.',
         highlights: [
-          'Searchable student directory with live filtering and enrollment status',
-          'Reusable table and form components built with Tailwind CSS',
-          'Clean API client layer structured for a Spring Boot backend',
+          'REST endpoints under /api/students for list, get, create, update and delete',
+          'DTO + mapper layer with global exception handling for duplicate emails and missing students',
+          'Repository and service abstractions built with Spring Data JPA and Gradle',
         ],
       },
     },

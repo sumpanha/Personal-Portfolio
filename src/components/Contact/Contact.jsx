@@ -15,6 +15,7 @@ import {
 } from 'lucide-react'
 import { CONTACT_EMAIL, SOCIAL_LINKS } from '../../data/social'
 import { useLanguage } from '../../hooks/useLanguage'
+import PixelHeading from '../Pixel/PixelHeading'
 
 const EMAILJS_SERVICE_ID =
   import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_5l989pf'
@@ -35,8 +36,9 @@ const AVATAR_THEMES = [
 
 const SOCIAL_META = {
   GitHub: {
-    handle: '@Nhazz07',
-    badgeClass: 'bg-white/10 text-white border border-white/10',
+    handle: '@sumpanha',
+    badgeClass:
+      'border border-[var(--border-strong)] bg-[var(--text-strong)] text-[var(--bg)]',
   },
   LinkedIn: {
     handle: 'Sum Panha',
@@ -44,11 +46,12 @@ const SOCIAL_META = {
   },
   TikTok: {
     handle: '@ichimaru046',
-    badgeClass: 'bg-white/10 text-white border border-white/10',
+    badgeClass:
+      'border border-[var(--border-strong)] bg-[var(--surface-3)] text-[var(--text-strong)]',
   },
   Email: {
     handle: CONTACT_EMAIL,
-    badgeClass: 'bg-linear-to-br from-cobalt to-[#0284c7] text-white',
+    badgeClass: 'bg-[var(--accent)] text-[var(--accent-contrast)]',
   },
 }
 
@@ -161,7 +164,7 @@ function Contact() {
           from_email: form.email,
           message: form.message,
         },
-        EMAILJS_PUBLIC_KEY
+        EMAILJS_PUBLIC_KEY,
       )
       setStatus('success')
       setForm({ name: '', email: '', message: '' })
@@ -204,46 +207,48 @@ function Contact() {
   }
 
   const isSubmitting = status === 'submitting'
+  const inputClass =
+    'w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface-2)] px-3.5 py-2.5 text-sm text-[var(--text-strong)] placeholder:text-[var(--text-subtle)] transition-colors focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-soft)] disabled:opacity-60'
 
   return (
-    <section id="contact" className="relative scroll-mt-4 px-6 pb-20 pt-20 sm:pb-24 sm:pt-24">
+    <section
+      id="contact"
+      className="themed-section relative px-6 pb-20 pt-16 sm:pb-24 sm:pt-20"
+    >
       <div className="mx-auto max-w-6xl">
-        {/* Centered Header */}
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: 34, scale: 0.98 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-12 text-center"
+          transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-11"
         >
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#38bdf8]">
-            {t('contact.eyebrow')}
-          </p>
-          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            {t('contact.title')}
-          </h2>
-          <p className="mx-auto mt-2.5 max-w-xl text-sm text-slate-400 sm:text-base">
-            {t('contact.subtitle')}
-          </p>
+          <PixelHeading
+            eyebrow={t('contact.eyebrow')}
+            title={t('contact.title')}
+            subtitle={t('contact.subtitle')}
+            align="center"
+            size="lg"
+            subtitleClassName="mx-auto"
+          />
         </motion.div>
 
-        {/* 2-Column Dark Glass Grid */}
         <div className="grid items-start gap-6 lg:grid-cols-12 lg:gap-8">
-          {/* LEFT COLUMN: Contact Form + Find Me Social Stack */}
+          {/* LEFT COLUMN: Contact Form + Social Stack */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 44, scale: 0.98 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col gap-6 lg:col-span-6"
           >
             {/* Send a Message Card */}
-            <div className="rounded-2xl border border-white/10 bg-[#0d1526]/85 p-6 shadow-[0_14px_40px_rgba(0,0,0,0.4)] backdrop-blur-sm sm:p-7">
+            <div className="surface-card p-6 sm:p-7">
               <div className="mb-5 flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#38bdf8]/25 bg-[#2563eb]/15 text-[#38bdf8]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg border-2 border-[var(--border)] bg-[var(--surface-2)] text-[var(--accent-strong)]">
                   <Mail size={18} aria-hidden="true" />
                 </span>
-                <h3 className="font-display text-lg font-bold text-white">
+                <h3 className="font-display text-lg font-bold text-[var(--text-strong)]">
                   {t('contact.formTitle')}
                 </h3>
               </div>
@@ -253,7 +258,7 @@ function Contact() {
                   <div className="flex flex-col gap-1.5">
                     <label
                       htmlFor="contact-name"
-                      className="text-xs font-semibold text-slate-300"
+                      className="text-xs font-semibold text-[var(--text)]"
                     >
                       {t('contact.nameLabel')}
                     </label>
@@ -266,14 +271,14 @@ function Contact() {
                       onChange={handleChange}
                       required
                       disabled={isSubmitting}
-                      className="rounded-xl border border-white/12 bg-[#080d17]/80 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 transition-colors focus:border-[#38bdf8] focus:bg-[#080d17] focus:outline-none focus:ring-3 focus:ring-[#38bdf8]/20 disabled:opacity-60"
+                      className={inputClass}
                     />
                   </div>
 
                   <div className="flex flex-col gap-1.5">
                     <label
                       htmlFor="contact-email"
-                      className="text-xs font-semibold text-slate-300"
+                      className="text-xs font-semibold text-[var(--text)]"
                     >
                       {t('contact.emailLabel')}
                     </label>
@@ -286,7 +291,7 @@ function Contact() {
                       onChange={handleChange}
                       required
                       disabled={isSubmitting}
-                      className="rounded-xl border border-white/12 bg-[#080d17]/80 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 transition-colors focus:border-[#38bdf8] focus:bg-[#080d17] focus:outline-none focus:ring-3 focus:ring-[#38bdf8]/20 disabled:opacity-60"
+                      className={inputClass}
                     />
                   </div>
                 </div>
@@ -294,7 +299,7 @@ function Contact() {
                 <div className="flex flex-col gap-1.5">
                   <label
                     htmlFor="contact-message"
-                    className="text-xs font-semibold text-slate-300"
+                    className="text-xs font-semibold text-[var(--text)]"
                   >
                     {t('contact.messageLabel')}
                   </label>
@@ -307,14 +312,14 @@ function Contact() {
                     onChange={handleChange}
                     required
                     disabled={isSubmitting}
-                    className="resize-none rounded-xl border border-white/12 bg-[#080d17]/80 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 transition-colors focus:border-[#38bdf8] focus:bg-[#080d17] focus:outline-none focus:ring-3 focus:ring-[#38bdf8]/20 disabled:opacity-60"
+                    className={`resize-none ${inputClass}`}
                   />
                 </div>
 
                 {status === 'success' && (
                   <div
                     role="status"
-                    className="flex items-center gap-2 rounded-xl border border-[#67e8f9]/30 bg-[#67e8f9]/10 px-3.5 py-2.5 text-xs font-medium text-[#67e8f9]"
+                    className="flex items-center gap-2 rounded-lg border border-[var(--accent)] bg-[var(--accent-soft)] px-3.5 py-2.5 text-xs font-medium text-[var(--accent-strong)]"
                   >
                     <CheckCircle2 size={15} className="shrink-0" />
                     <span>{t('contact.success')}</span>
@@ -324,7 +329,7 @@ function Contact() {
                 {status === 'error' && (
                   <div
                     role="alert"
-                    className="flex items-center gap-2 rounded-xl border border-rose-400/30 bg-rose-500/10 px-3.5 py-2.5 text-xs font-medium text-rose-300"
+                    className="flex items-center gap-2 rounded-lg border border-[var(--danger)] bg-[var(--surface-2)] px-3.5 py-2.5 text-xs font-medium text-[var(--danger)]"
                   >
                     <AlertCircle size={15} className="shrink-0" />
                     <span>{t('contact.error')}</span>
@@ -334,7 +339,7 @@ function Contact() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-linear-to-r from-cobalt to-[#0284c7] px-5 py-3 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(37,99,235,0.4)] transition-all hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-65"
+                  className="btn-pixel w-full cursor-pointer px-5 py-3 text-sm disabled:cursor-not-allowed disabled:opacity-65"
                 >
                   {isSubmitting ? (
                     <>
@@ -352,8 +357,8 @@ function Contact() {
             </div>
 
             {/* Find Me Social Cards */}
-            <div className="rounded-2xl border border-white/10 bg-[#0d1526]/85 p-6 shadow-[0_14px_40px_rgba(0,0,0,0.4)] backdrop-blur-sm sm:p-7">
-              <h3 className="mb-4 font-display text-lg font-bold text-white">
+            <div className="surface-card p-6 sm:p-7">
+              <h3 className="mb-4 font-display text-lg font-bold text-[var(--text-strong)]">
                 {t('contact.findMe')}
               </h3>
 
@@ -361,14 +366,15 @@ function Contact() {
                 {SOCIAL_LINKS.map(({ label, href, icon: Icon, external }) => {
                   const meta = SOCIAL_META[label] || {
                     handle: label,
-                    badgeClass: 'bg-white/10 text-white',
+                    badgeClass:
+                      'border border-[var(--border-strong)] bg-[var(--surface-2)] text-[var(--text-strong)]',
                   }
                   const isEmail = label === 'Email'
 
                   return (
                     <div
                       key={label}
-                      className="group relative flex items-center justify-between gap-2.5 rounded-xl border border-white/10 bg-[#080d17]/75 p-3 transition-all hover:-translate-y-0.5 hover:border-[#38bdf8]/45 hover:bg-[#0f192d]"
+                      className="group relative flex items-center justify-between gap-2.5 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] p-3 transition-all hover:-translate-y-0.5 hover:border-[var(--accent)]"
                     >
                       <a
                         href={href}
@@ -382,8 +388,10 @@ function Contact() {
                           <Icon size={15} aria-hidden="true" />
                         </span>
                         <div className="min-w-0">
-                          <p className="text-xs font-semibold text-white">{label}</p>
-                          <p className="truncate font-mono text-[11px] text-slate-400">
+                          <p className="text-xs font-semibold text-[var(--text-strong)]">
+                            {label}
+                          </p>
+                          <p className="truncate font-mono text-[11px] text-[var(--text-muted)]">
                             {meta.handle}
                           </p>
                         </div>
@@ -393,10 +401,10 @@ function Contact() {
                         <button
                           type="button"
                           onClick={handleCopyEmail}
-                          className={`inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-lg border px-2 py-1 font-mono text-[10px] font-semibold transition-colors ${
+                          className={`inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-md border px-2 py-1 font-mono text-[10px] font-semibold transition-colors ${
                             copied
-                              ? 'border-[#67e8f9]/45 bg-[#67e8f9]/15 text-[#67e8f9]'
-                              : 'border-white/15 bg-white/5 text-slate-300 hover:border-[#38bdf8]/60 hover:text-white'
+                              ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-strong)]'
+                              : 'border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text-muted)] hover:border-[var(--accent)] hover:text-[var(--accent-strong)]'
                           }`}
                         >
                           {copied ? (
@@ -417,7 +425,7 @@ function Contact() {
                           target="_blank"
                           rel="noreferrer"
                           aria-label={label}
-                          className="shrink-0 text-slate-500 transition-colors group-hover:text-[#67e8f9]"
+                          className="shrink-0 text-[var(--text-subtle)] transition-colors group-hover:text-[var(--accent-strong)]"
                         >
                           <ArrowUpRight size={15} aria-hidden="true" />
                         </a>
@@ -429,25 +437,25 @@ function Contact() {
             </div>
           </motion.div>
 
-          {/* RIGHT COLUMN: Interactive Guestbook Comments */}
+          {/* RIGHT COLUMN: Interactive Guestbook */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 44, scale: 0.98 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col rounded-2xl border border-white/10 bg-[#0d1526]/85 p-6 shadow-[0_14px_40px_rgba(0,0,0,0.4)] backdrop-blur-sm sm:p-7 lg:col-span-6"
+            transition={{ duration: 0.62, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="surface-card flex flex-col p-6 sm:p-7 lg:col-span-6"
           >
             <div className="mb-5 flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#38bdf8]/25 bg-[#2563eb]/15 text-[#38bdf8]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg border-2 border-[var(--border)] bg-[var(--surface-2)] text-[var(--accent-strong)]">
                   <MessageSquarePlus size={18} aria-hidden="true" />
                 </span>
-                <h3 className="font-display text-lg font-bold text-white">
+                <h3 className="font-display text-lg font-bold text-[var(--text-strong)]">
                   {t('contact.guestbookTitle')}
                 </h3>
               </div>
 
-              <span className="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 font-mono text-[11px] font-semibold text-slate-300">
+              <span className="rounded-md border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 font-mono text-[11px] font-semibold text-[var(--text-muted)]">
                 {t('contact.guestbookList')} ({comments.length})
               </span>
             </div>
@@ -455,13 +463,13 @@ function Contact() {
             {/* Guestbook Composer */}
             <form
               onSubmit={handleCommentSubmit}
-              className="rounded-xl border border-white/10 bg-[#080d17]/75 p-4"
+              className="rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-4"
             >
               <div className="flex flex-col gap-3">
                 <div className="flex flex-col gap-1.5">
                   <label
                     htmlFor="guestbook-name"
-                    className="text-xs font-semibold text-slate-300"
+                    className="text-xs font-semibold text-[var(--text)]"
                   >
                     {t('contact.commentName')}
                   </label>
@@ -475,14 +483,14 @@ function Contact() {
                     onChange={(e) =>
                       setCommentForm((prev) => ({ ...prev, name: e.target.value }))
                     }
-                    className="rounded-lg border border-white/12 bg-[#0d1526] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-[#38bdf8] focus:outline-none focus:ring-3 focus:ring-[#38bdf8]/20"
+                    className="rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--text-strong)] placeholder:text-[var(--text-subtle)] focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-soft)]"
                   />
                 </div>
 
                 <div className="flex flex-col gap-1.5">
                   <label
                     htmlFor="guestbook-body"
-                    className="text-xs font-semibold text-slate-300"
+                    className="text-xs font-semibold text-[var(--text)]"
                   >
                     {t('contact.commentBody')}
                   </label>
@@ -496,13 +504,17 @@ function Contact() {
                     onChange={(e) =>
                       setCommentForm((prev) => ({ ...prev, message: e.target.value }))
                     }
-                    className="resize-none rounded-lg border border-white/12 bg-[#0d1526] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-[#38bdf8] focus:outline-none focus:ring-3 focus:ring-[#38bdf8]/20"
+                    className="resize-none rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--text-strong)] placeholder:text-[var(--text-subtle)] focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-soft)]"
                   />
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                   {/* Avatar Accent Picker */}
-                  <div className="flex items-center gap-1.5" role="group" aria-label="Avatar color">
+                  <div
+                    className="flex items-center gap-1.5"
+                    role="group"
+                    aria-label="Avatar color"
+                  >
                     {AVATAR_THEMES.map((item) => {
                       const active = commentForm.theme === item.id
                       return (
@@ -516,7 +528,7 @@ function Contact() {
                           aria-pressed={active}
                           className={`h-5 w-5 cursor-pointer rounded-full transition-transform ${
                             active
-                              ? 'scale-110 ring-2 ring-[#67e8f9] ring-offset-2 ring-offset-[#080d17]'
+                              ? 'scale-110 ring-2 ring-[var(--accent)] ring-offset-2 ring-offset-[var(--surface-2)]'
                               : 'opacity-75 hover:opacity-100'
                           }`}
                           style={{ backgroundColor: item.swatch }}
@@ -527,7 +539,7 @@ function Contact() {
 
                   <button
                     type="submit"
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-linear-to-r from-cobalt to-[#0284c7] px-4 py-2 text-xs font-semibold text-white shadow-[0_6px_16px_rgba(37,99,235,0.38)] transition-all hover:brightness-110"
+                    className="btn-pixel cursor-pointer px-4 py-2 text-xs"
                   >
                     <Sparkles size={13} aria-hidden="true" />
                     <span>{t('contact.postComment')}</span>
@@ -536,12 +548,14 @@ function Contact() {
               </div>
             </form>
 
-            {/* Scrollable Comments List with smooth new-comment pop-in */}
-            <div className="mt-5 flex max-h-[385px] flex-col gap-3 overflow-y-auto pr-1">
+            {/* Comments List */}
+            <div className="mt-5 flex max-h-[385px] flex-col gap-3 overflow-y-auto pr-1"
+              data-lenis-prevent>
               <AnimatePresence initial={false}>
                 {comments.map((entry) => {
                   const avatarStyle =
-                    AVATAR_THEMES.find((item) => item.id === entry.theme) || AVATAR_THEMES[0]
+                    AVATAR_THEMES.find((item) => item.id === entry.theme) ||
+                    AVATAR_THEMES[0]
 
                   return (
                     <motion.article
@@ -550,10 +564,10 @@ function Contact() {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.96 }}
                       transition={{ duration: 0.25 }}
-                      className="flex items-start gap-3 rounded-xl border border-white/10 bg-[#080d17]/75 p-3.5 transition-colors hover:border-[#38bdf8]/30"
+                      className="flex items-start gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-3.5 transition-colors hover:border-[var(--accent)]"
                     >
                       <div
-                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-display text-xs font-bold text-white ring-4 ${avatarStyle.bg} ${avatarStyle.ring}`}
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg font-display text-xs font-bold text-white ring-4 ${avatarStyle.bg} ${avatarStyle.ring}`}
                       >
                         {getInitials(entry.name)}
                       </div>
@@ -561,21 +575,21 @@ function Contact() {
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex items-center gap-1.5">
-                            <span className="text-sm font-semibold text-white">
+                            <span className="text-sm font-semibold text-[var(--text-strong)]">
                               {entry.name}
                             </span>
                             {entry.isAuthor && (
-                              <span className="rounded-full border border-[#38bdf8]/35 bg-[#2563eb]/20 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#67e8f9]">
+                              <span className="rounded-md border border-[var(--accent)] bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--accent-strong)]">
                                 Author
                               </span>
                             )}
                           </div>
-                          <span className="font-mono text-[10px] text-slate-500">
+                          <span className="font-mono text-[10px] text-[var(--text-subtle)]">
                             {formatTimestamp(entry.createdAt)}
                           </span>
                         </div>
 
-                        <p className="mt-1 break-words text-xs leading-relaxed text-slate-300 sm:text-[13px]">
+                        <p className="mt-1 break-words text-xs leading-relaxed text-[var(--text-muted)] sm:text-[13px]">
                           {entry.message}
                         </p>
                       </div>
