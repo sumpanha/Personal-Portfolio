@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowDownRight, Check, Copy, Eye, FileDown } from 'lucide-react'
 import Resume from '../../assets/resume/SUMPANHA.pdf'
-import ProfilePhoto from '../../assets/images/profile.jpg'
 import ProfileManga from '../../assets/images/profile-manga.jpg'
 import { CONTACT_EMAIL } from '../../data/social'
 import { useLanguage } from '../../hooks/useLanguage'
@@ -65,7 +64,7 @@ function AboutSection({ onJumpToProjects }) {
 
             <div className="flex items-center gap-3">
               <img
-                src={ProfilePhoto}
+                src={ProfileManga}
                 alt={t('about.name')}
                 className="h-14 w-14 rounded-xl border-2 border-[var(--border-strong)] object-cover object-top shadow-[0_2px_0_var(--border-strong)]"
               />

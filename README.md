@@ -90,8 +90,7 @@ VITE_EMAILJS_PUBLIC_KEY=your_public_key
 
 | File | What it contains |
 | --- | --- |
-| `src/assets/images/profile-manga.jpg` | Full-bleed atmospheric Hero backdrop photo (manga bookstore). |
-| `src/assets/images/profile.jpg` | Original formal portrait (kept as backup). |
+| `src/assets/images/profile-manga.jpg` | Profile avatar, Hero backdrop, and About photo (manga bookstore). |
 | `src/assets/images/solar.png` | Screenshot for the **Solar Overview System** project card and 3D Projects folder preview. |
 | `src/assets/images/Reiatsu.webp` | Compressed (`49 KB`) screenshot for the **Reiatsu** project card and 3D Projects folder preview. |
 | `src/assets/resume/SUMPANHA.pdf` | Resume PDF used for both the in-browser preview modal and download buttons. |

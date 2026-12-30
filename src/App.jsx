@@ -1,91 +1,100 @@
-import { useState } from 'react'
-import { MotionConfig } from 'framer-motion'
+import { MotionConfig, motion, useReducedMotion } from 'framer-motion'
 import { LanguageProvider } from './context/LanguageContext'
-import { SoundProvider } from './context/SoundContext'
 import { ThemeProvider } from './context/ThemeContext'
-import { AchievementProvider } from './context/AchievementContext'
-import Navbar from './components/Navbar/Navbar'
-import Hero from './components/Hero/Hero'
-import AboutSection from './components/About/AboutSection'
-import ExperienceEducation from './components/Experience/ExperienceEducation'
-import FolderShowcase from './components/Experience/FolderShowcase'
-import PortfolioSection from './components/Projects/PortfolioSection'
-import Contact from './components/Contact/Contact'
-import Footer from './components/Footer/Footer'
-import ScrollProgress from './components/UI/ScrollProgress'
-import ScrollToTop from './components/UI/ScrollToTop'
-import AchievementToaster from './components/UI/AchievementToaster'
-import PixelCompanion from './components/Companion/PixelCompanion'
-import SmoothScroll from './components/UI/SmoothScroll'
-import SwordCursor from './components/UI/SwordCursor'
-import { PixelGrassDivider } from './components/Pixel/PixelScenery'
+import { UIProvider, useUI } from './context/UIContext'
+import { useThemeMode } from './hooks/useThemeMode'
+import Navbar from './components/layout/Navbar'
+import Footer from './components/layout/Footer'
+import Toast from './components/common/Toast'
+import ScrollProgress from './components/common/ScrollProgress'
+import ProfileHeader from './components/profile/ProfileHeader'
+import ProfileTabs from './components/profile/ProfileTabs'
+import Timeline from './components/profile/Timeline'
+import AboutTab from './components/profile/AboutTab'
+import ProjectsTab from './components/profile/ProjectsTab'
+import ExperienceTab from './components/profile/ExperienceTab'
+import PhotosTab from './components/profile/PhotosTab'
+import MoreTab from './components/profile/MoreTab'
+import CaseStudyModal from './components/profile/CaseStudyModal'
+import ActivityView from './components/activity/ActivityView'
+import MessengerWindow from './components/contact/MessengerWindow'
+import DeveloperTerminal from './components/terminal/DeveloperTerminal'
+
+function ProfilePanel() {
+  const { tab } = useUI()
+  const reduce = useReducedMotion()
+  return (
+    <div
+      id="profile-panel"
+      role="tabpanel"
+      aria-labelledby={`profile-tab-${tab}`}
+      className="profile-panel"
+    >
+      <motion.div
+        key={tab}
+        initial={reduce ? { opacity: 1 } : { opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: reduce ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
+      >
+        {tab === 'posts' && <Timeline />}
+        {tab === 'about' && <AboutTab />}
+        {tab === 'projects' && <ProjectsTab />}
+        {tab === 'experience' && <ExperienceTab />}
+        {tab === 'photos' && <PhotosTab />}
+        {tab === 'more' && <MoreTab />}
+      </motion.div>
+    </div>
+  )
+}
+
+function AppShell() {
+  const { view } = useUI()
+  const { shift } = useThemeMode()
+
+  return (
+    <div className="app-root">
+      <ScrollProgress />
+      <Navbar />
+
+      <main className="app-main">
+        {view === 'activity' ? (
+          <ActivityView />
+        ) : (
+          <>
+            <ProfileHeader />
+            <ProfileTabs />
+            <ProfilePanel />
+          </>
+        )}
+      </main>
+
+      <Footer />
+
+      <CaseStudyModal />
+      <Toast />
+      <MessengerWindow />
+      <DeveloperTerminal />
+
+      {shift && (
+        <div
+          key={shift.id}
+          className={`theme-veil theme-veil-${shift.direction}`}
+          aria-hidden="true"
+        />
+      )}
+    </div>
+  )
+}
 
 function App() {
-  const [activePortfolioTab, setActivePortfolioTab] = useState('projects')
-  const [projectCategory, setProjectCategory] = useState('all')
-
-  const handleJumpToProjects = () => {
-    setActivePortfolioTab('projects')
-    setProjectCategory('all')
-  }
-
-  const handleSelectExperienceCategory = (category) => {
-    setActivePortfolioTab('projects')
-    setProjectCategory(category || 'all')
-  }
-
-  const handleSelectFolderTab = (tabId) => {
-    setActivePortfolioTab(tabId || 'projects')
-    if (tabId === 'projects') {
-      setProjectCategory('all')
-    }
-  }
-
   return (
     <MotionConfig reducedMotion="user">
       <LanguageProvider>
-        <SoundProvider>
-          <ThemeProvider>
-            <AchievementProvider>
-              <div className="themed-section relative min-h-screen overflow-x-clip bg-[var(--bg)] text-[var(--text)]">
-                <SmoothScroll />
-                <ScrollProgress />
-                <Navbar />
-
-                <main className="relative z-10">
-                  <Hero />
-                  <AboutSection onJumpToProjects={handleJumpToProjects} />
-                  <div className="mx-auto max-w-5xl px-6">
-                    <PixelGrassDivider />
-                  </div>
-                  <ExperienceEducation
-                    onSelectExperienceCategory={handleSelectExperienceCategory}
-                  />
-                  <FolderShowcase onSelectTab={handleSelectFolderTab} />
-                  <div className="mx-auto max-w-5xl px-6">
-                    <PixelGrassDivider />
-                  </div>
-                  <PortfolioSection
-                    activeTab={activePortfolioTab}
-                    onTabChange={setActivePortfolioTab}
-                    activeCategory={projectCategory}
-                    onCategoryChange={setProjectCategory}
-                  />
-                  <div className="mx-auto max-w-5xl px-6">
-                    <PixelGrassDivider />
-                  </div>
-                  <Contact />
-                  <Footer />
-                </main>
-
-                <PixelCompanion />
-                <ScrollToTop />
-                <AchievementToaster />
-                <SwordCursor />
-              </div>
-            </AchievementProvider>
-          </ThemeProvider>
-        </SoundProvider>
+        <ThemeProvider>
+          <UIProvider>
+            <AppShell />
+          </UIProvider>
+        </ThemeProvider>
       </LanguageProvider>
     </MotionConfig>
   )

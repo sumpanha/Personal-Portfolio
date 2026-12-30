@@ -7,6 +7,8 @@ import SolarSystemImage from '../assets/images/projects/solar-system.webp'
 import ReiatsuImage from '../assets/images/projects/reiatsu.webp'
 import EcommerceImage from '../assets/images/projects/ecommerce.webp'
 import CourseEnrollmentImage from '../assets/images/projects/course-enrollment.webp'
+import SubmitCheckImage from '../assets/images/projects/submitcheck.webp'
+import InventoryImage from '../assets/images/projects/inventory.webp'
 
 export const GITHUB_USERNAME = 'sumpanha'
 
@@ -30,6 +32,46 @@ export const PROJECTS = [
       { method: 'GET', path: '/api/v1/auth/oauth/providers' },
       { method: 'POST', path: '/api/v1/uploads' },
     ],
+  },
+  {
+    id: 'submitcheck',
+    category: 'fullstack',
+    year: '2026',
+    status: 'fullstack',
+    visual: 'image',
+    detailLabelKey: 'details',
+    tech: [
+      'Java 21',
+      'Spring Boot 3.5',
+      'Spring Security',
+      'PostgreSQL',
+      'Flyway',
+      'React 19',
+      'TypeScript',
+      'Tailwind CSS',
+      'Docker',
+    ],
+    github: 'https://github.com/sumpanha/SubmitCheckOSS',
+    demo: null,
+    docs: null,
+    image: SubmitCheckImage,
+    architecture: ['React 19 SPA', 'Spring Boot API', 'PostgreSQL + Flyway', 'Redis · MinIO · Docker'],
+    endpoints: null,
+  },
+  {
+    id: 'inventory',
+    category: 'backend',
+    year: null,
+    status: 'backend',
+    visual: 'image',
+    detailLabelKey: 'details',
+    tech: ['Java', 'Spring Boot', 'Spring Security', 'JPA/Hibernate', 'PostgreSQL', 'Cloudinary'],
+    github: 'https://github.com/sumpanha/Springboot-final-project',
+    demo: null,
+    docs: null,
+    image: InventoryImage,
+    architecture: ['REST API', 'Spring Security', 'Spring Data JPA / Hibernate', 'PostgreSQL + Cloudinary'],
+    endpoints: null,
   },
   {
     id: 'bank-system',

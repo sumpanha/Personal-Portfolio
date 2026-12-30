@@ -292,6 +292,29 @@ const en = {
           'Study partner discovery, circles, groups, private messaging, notifications and Cloudinary uploads — deployed live on Vercel',
         ],
       },
+      submitcheck: {
+        title: 'SubmitCheck — Academic Submission Assistant',
+        description:
+          'Open-source academic submission assistant that compares lecturer assignment briefs against student drafts, coordinates group tasks, and plans presentations.',
+        highlights: [
+          'JWT authentication with per-user authorization and secure multi-format upload (PDF, DOCX, PPTX, TXT, MP4 metadata)',
+          'Deterministic requirement extraction, student review workflow, and evidence-grounded comparison with downloadable Markdown / JSON reports',
+          'Group workspaces, Kanban task board, rehearsal timer, and auto-assigned presentation planner with shareable plans',
+          'Citation & reference checker (APA 7 / MLA 9 / IEEE / Harvard), authorized similarity checker, and document revision diff',
+          'Production hardening: security headers, rate limiting, ClamAV scanner adapter, multi-stage Docker builds and one-line installers',
+        ],
+      },
+      inventory: {
+        title: 'Inventory Management System',
+        description:
+          'Spring Boot final project delivering backend functionality for product and inventory management with REST endpoints, layered business logic and relational persistence.',
+        highlights: [
+          'Developed backend functionality for product and inventory management',
+          'Designed REST endpoints and organized business logic into application layers',
+          'Implemented database persistence and entity relationships using Spring Data JPA and Hibernate',
+          'Collaborated with a teammate on the development of the inventory management system',
+        ],
+      },
       'bank-system': {
         title: 'CamBank — Core Banking Backend',
         description:

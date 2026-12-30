@@ -1,60 +1,70 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
 
+    <title>Sum Panha — Software Engineering Student &amp; Developer | panha.dev</title>
     <meta
       name="description"
-      content="Sum Panha — Software Engineering student at Limkokwing University building backend systems with Java & Spring Boot and modern full-stack web apps with React."
+      content="Sum Panha — Software Engineering student at Limkokwing University in Phnom Penh, building backend systems with Java & Spring Boot and full-stack web apps with React. Lead Developer of Edunity."
     />
+    <meta name="author" content="Sum Panha" />
+    <meta name="theme-color" content="#0866FF" />
 
     <!-- Open Graph / Social Preview -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Sum Panha — Java & Spring Boot Backend / Full-Stack Developer" />
+    <meta property="og:site_name" content="panha.dev" />
+    <meta property="og:title" content="Sum Panha — Software Engineering Student &amp; Developer" />
     <meta
       property="og:description"
-      content="Software Engineering student building reliable backend APIs with Java, Spring Boot & MySQL, paired with clean React frontends."
+      content="Software Engineering student building reliable backend APIs with Java, Spring Boot & PostgreSQL, paired with clean React frontends. Explore projects, experience and developer activity."
     />
     <meta property="og:image" content="/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Sum Panha — Backend & Full-Stack Developer" />
+    <meta name="twitter:title" content="Sum Panha — Software Engineering Student &amp; Developer" />
     <meta
       name="twitter:description"
-      content="Software Engineering student building backend systems with Java & Spring Boot and full-stack apps with React."
+      content="Software Engineering student building backend systems with Java & Spring Boot and full-stack apps with React. Lead Developer of Edunity."
     />
     <meta name="twitter:image" content="/og-image.png" />
 
-    <!-- Google Fonts -->
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Khmer:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
-    <title>Sum Panha — Backend &amp; Full-Stack Developer</title>
-
+    <!-- Applies the persisted / automatic (Asia/Phnom_Penh) theme before first paint -->
     <script>
-      (function () {
+      ;(function () {
         try {
-          var stored = localStorage.getItem('portfolio_theme_v1')
-          document.documentElement.dataset.theme = stored === 'night' ? 'night' : 'day'
-        } catch (e) {
-          document.documentElement.dataset.theme = 'day'
-        }
-        try {
-          if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
-          if (window.location.hash) {
-            history.replaceState(null, '', window.location.pathname + window.location.search)
+          var pref = localStorage.getItem('panha-theme-v1')
+          if (pref !== 'light' && pref !== 'dark' && pref !== 'auto') pref = 'auto'
+          var resolved = pref
+          if (pref === 'auto') {
+            var hour = Number(
+              new Intl.DateTimeFormat('en-GB', {
+                timeZone: 'Asia/Phnom_Penh',
+                hour: '2-digit',
+                hour12: false,
+              }).format(new Date()),
+            )
+            resolved = hour >= 6 && hour < 18 ? 'light' : 'dark'
           }
-          window.addEventListener('DOMContentLoaded', function () {
-            window.scrollTo(0, 0)
-          })
-        } catch (e) {}
+          var root = document.documentElement
+          root.dataset.theme = resolved
+          root.dataset.themePreference = pref
+          root.style.colorScheme = resolved
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light'
+        }
       })()
     </script>
   </head>
