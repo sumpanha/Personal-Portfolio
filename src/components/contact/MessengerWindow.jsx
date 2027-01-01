@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import emailjs from '@emailjs/browser'
 import {
   AlertCircle,
+  ArrowUpRight,
   Check,
   CheckCircle2,
   Copy,
@@ -13,6 +14,7 @@ import {
   Send,
   X,
 } from 'lucide-react'
+import { FaTelegramPlane } from 'react-icons/fa'
 import { PROFILE } from '../../data/profile'
 import { useUI } from '../../context/UIContext'
 import ProfileAvatar from '../avatar/ProfileAvatar'
@@ -21,14 +23,21 @@ const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_5
 const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_bhzoxxn'
 const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'Obptut9xSyv23J5lR'
 
-const EMPTY_FORM = { name: '', email: '', message: '' }
+const EMPTY_FORM = { name: '', email: '', message: '', website: '' }
 
 export default function MessengerWindow() {
   const { messengerOpen, openMessenger, closeMessenger, showToast } = useUI()
   const reducedMotion = useReducedMotion()
   const [form, setForm] = useState(EMPTY_FORM)
   const [status, setStatus] = useState('idle')
+  const [deliveryChannel, setDeliveryChannel] = useState('telegram')
+  const [errorText, setErrorText] = useState('')
   const [copied, setCopied] = useState(false)
+  const [telegramInfo, setTelegramInfo] = useState({
+    configured: false,
+    url: PROFILE.telegram || '',
+    handle: PROFILE.telegramHandle || '',
+  })
   const copyTimerRef = useRef(null)
 
   useEffect(() => {
@@ -36,6 +45,23 @@ export default function MessengerWindow() {
       if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current)
     }
   }, [])
+
+  useEffect(() => {
+    if (!messengerOpen) return undefined
+    const controller = new AbortController()
+    fetch('/api/health', { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data?.ok) return
+        setTelegramInfo((prev) => ({
+          configured: Boolean(data.telegramConfigured),
+          url: data.telegramUrl || prev.url,
+          handle: data.telegramUsername ? `@${data.telegramUsername}` : prev.handle,
+        }))
+      })
+      .catch(() => {})
+    return () => controller.abort()
+  }, [messengerOpen])
 
   useEffect(() => {
     if (!messengerOpen) return undefined
@@ -64,8 +90,24 @@ export default function MessengerWindow() {
   }, [showToast])
 
   const updateField = (field) => (event) => {
-    if (status === 'success' || status === 'error') setStatus('idle')
+    if (status === 'success' || status === 'error') {
+      setStatus('idle')
+      setErrorText('')
+    }
     setForm((prev) => ({ ...prev, [field]: event.target.value }))
+  }
+
+  const sendViaEmailJsFallback = async ({ name, email, message }) => {
+    await emailjs.send(
+      EMAILJS_SERVICE_ID,
+      EMAILJS_TEMPLATE_ID,
+      {
+        from_name: name,
+        from_email: email,
+        message,
+      },
+      EMAILJS_PUBLIC_KEY,
+    )
   }
 
   const handleSubmit = async (event) => {
@@ -77,23 +119,56 @@ export default function MessengerWindow() {
     if (!name || !email || !message) return
 
     setStatus('sending')
+    setErrorText('')
+
     try {
-      await emailjs.send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
-        {
-          from_name: name,
-          from_email: email,
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name,
+          email,
           message,
-        },
-        EMAILJS_PUBLIC_KEY,
-      )
+          website: form.website,
+        }),
+      })
+
+      const data = await response.json().catch(() => null)
+
+      if (response.ok && data?.ok) {
+        setDeliveryChannel('telegram')
+        setStatus('success')
+        setForm(EMPTY_FORM)
+        showToast('Message delivered straight to my Telegram!')
+        return
+      }
+
+      // Surface validation & rate-limit responses directly from the backend
+      if (response.status === 400 || response.status === 429) {
+        setErrorText(data?.error || 'Please check your input and try again.')
+        setStatus('error')
+        return
+      }
+
+      // Backend online without Telegram env vars yet or temporary gateway issue -> EmailJS fallback
+      await sendViaEmailJsFallback({ name, email, message })
+      setDeliveryChannel('email')
       setStatus('success')
       setForm(EMPTY_FORM)
       showToast('Message sent — thank you!')
-    } catch (error) {
-      console.error('EmailJS Error:', error)
-      setStatus('error')
+    } catch {
+      // Backend unreachable (e.g. static frontend preview) -> EmailJS fallback
+      try {
+        await sendViaEmailJsFallback({ name, email, message })
+        setDeliveryChannel('email')
+        setStatus('success')
+        setForm(EMPTY_FORM)
+        showToast('Message sent — thank you!')
+      } catch (fallbackError) {
+        console.error('Message delivery failed:', fallbackError)
+        setErrorText('')
+        setStatus('error')
+      }
     }
   }
 
@@ -126,7 +201,11 @@ export default function MessengerWindow() {
             </div>
             <div className="messenger-head-text">
               <p className="messenger-name">{PROFILE.name}</p>
-              <p className="messenger-status">Backend &amp; Full-Stack Developer · replies by email</p>
+              <p className="messenger-status">
+                {telegramInfo.configured
+                  ? 'Connected to Telegram · replies quickly'
+                  : 'Backend & Full-Stack Developer · Telegram & email'}
+              </p>
             </div>
             <button
               type="button"
@@ -145,11 +224,27 @@ export default function MessengerWindow() {
               </div>
               <div className="messenger-bubble">
                 <p>
-                  Hi! Send a message right here and it will be delivered to my inbox by email. I
-                  usually reply within a day or two.
+                  {telegramInfo.url
+                    ? 'Hi! Send a message right here and it pings my Telegram directly — or open a direct Telegram chat with me below.'
+                    : 'Hi! Send a message right here and it pings my Telegram directly. I usually reply quickly.'}
                 </p>
               </div>
             </div>
+
+            {telegramInfo.url && (
+              <a
+                className="messenger-telegram-btn"
+                href={telegramInfo.url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <FaTelegramPlane size={16} aria-hidden="true" />
+                <span>
+                  Open Telegram Chat{telegramInfo.handle ? ` (${telegramInfo.handle})` : ''}
+                </span>
+                <ArrowUpRight size={15} className="messenger-telegram-arrow" aria-hidden="true" />
+              </a>
+            )}
 
             <div className="messenger-email-line">
               <Mail size={14} aria-hidden="true" />
@@ -168,7 +263,11 @@ export default function MessengerWindow() {
             {status === 'success' && (
               <div className="messenger-alert messenger-alert-success" role="status">
                 <CheckCircle2 size={17} aria-hidden="true" />
-                <span>Message sent — thanks! I&apos;ll reply to your email soon.</span>
+                <span>
+                  {deliveryChannel === 'telegram'
+                    ? "Delivered straight to my Telegram — thanks! I'll reply soon."
+                    : "Message sent — thanks! I'll reply to your email soon."}
+                </span>
               </div>
             )}
 
@@ -176,13 +275,31 @@ export default function MessengerWindow() {
               <div className="messenger-alert messenger-alert-error" role="alert">
                 <AlertCircle size={17} aria-hidden="true" />
                 <span>
-                  Couldn&apos;t send right now. Please try again or{' '}
-                  <a href={mailtoHref}>email me directly</a>.
+                  {errorText ? (
+                    errorText
+                  ) : (
+                    <>
+                      Couldn&apos;t send right now. Please try again or{' '}
+                      <a href={mailtoHref}>email me directly</a>.
+                    </>
+                  )}
                 </span>
               </div>
             )}
 
             <form className="messenger-form" onSubmit={handleSubmit}>
+              {/* Honeypot anti-spam field */}
+              <input
+                type="text"
+                name="website"
+                value={form.website}
+                onChange={updateField('website')}
+                className="messenger-hp-field"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+              />
+
               <label className="messenger-field">
                 <span>Your name</span>
                 <input
@@ -240,7 +357,7 @@ export default function MessengerWindow() {
                 ) : (
                   <>
                     <Send size={16} aria-hidden="true" />
-                    Send message
+                    Send to Telegram
                   </>
                 )}
               </button>

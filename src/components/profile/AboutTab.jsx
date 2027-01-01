@@ -161,9 +161,11 @@ export default function AboutTab() {
                     ? PROFILE.githubHandle
                     : label === 'LinkedIn'
                       ? 'Sum Panha'
-                      : label === 'TikTok'
-                        ? '@ichimaru046'
-                        : PROFILE.email}
+                      : label === 'Telegram'
+                        ? PROFILE.telegramHandle || 'Telegram'
+                        : label === 'TikTok'
+                          ? '@ichimaru046'
+                          : PROFILE.email}
                 </span>
               </span>
               <ArrowUpRight size={16} className="connect-arrow" aria-hidden="true" />

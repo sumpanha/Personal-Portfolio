@@ -11,6 +11,12 @@ node_modules
 dist
 dist-ssr
 *.local
+.env
+.env.*
+!.env.example
+
+# Local runtime guestbook storage
+server/data/comments.json
 
 # Editor directories and files
 .vscode/*

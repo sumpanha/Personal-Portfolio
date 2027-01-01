@@ -58,9 +58,24 @@
 }
 
 .guestbook-count-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   background: var(--input-bg);
   color: var(--text-secondary);
   font-size: 12px;
+}
+
+.guestbook-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 0 3px var(--success-soft);
+}
+
+.guestbook-alert {
+  margin-top: 10px;
 }
 
 .guestbook-form {
@@ -709,6 +724,42 @@
   padding: 0 2px;
   font-size: 12px;
   color: var(--text-secondary);
+}
+
+.messenger-telegram-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(34, 158, 217, 0.14);
+  border: 1px solid rgba(34, 158, 217, 0.35);
+  color: #229ed9;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.messenger-telegram-btn:hover {
+  background: rgba(34, 158, 217, 0.22);
+  border-color: rgba(34, 158, 217, 0.58);
+  transform: translateY(-1px);
+}
+
+.messenger-telegram-arrow {
+  margin-left: auto;
+  opacity: 0.85;
+}
+
+.messenger-hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .messenger-email-line a {

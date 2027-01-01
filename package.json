@@ -6,6 +6,9 @@
   "scripts": {
     "generate:smoke": "python3 scripts/generate_smoke.py",
     "dev": "vite",
+    "dev:api": "node server/index.js",
+    "dev:full": "node scripts/dev-full.mjs",
+    "telegram:setup": "node scripts/telegram-chat-id.mjs",
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview"

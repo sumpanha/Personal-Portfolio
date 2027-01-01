@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL } from './social'
+import { CONTACT_EMAIL, TELEGRAM_URL, TELEGRAM_USERNAME } from './social'
 
 export const PROFILE = {
   name: 'Sum Panha',
@@ -10,6 +10,8 @@ export const PROFILE = {
   location: 'Phnom Penh, Cambodia',
   timezone: 'Asia/Phnom_Penh',
   email: CONTACT_EMAIL,
+  telegram: TELEGRAM_URL,
+  telegramHandle: TELEGRAM_USERNAME ? `@${TELEGRAM_USERNAME}` : '',
   github: 'https://github.com/sumpanha',
   githubHandle: '@sumpanha',
   linkedin: 'https://www.linkedin.com/in/sum-panha-8092a1423/',

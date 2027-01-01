@@ -1,5 +1,5 @@
 import { ArrowUp, Mail } from 'lucide-react'
-import { FaGithub, FaLinkedinIn } from 'react-icons/fa'
+import { FaGithub, FaLinkedinIn, FaTelegramPlane } from 'react-icons/fa'
 import { PROFILE } from '../../data/profile'
 
 export default function Footer() {
@@ -42,6 +42,18 @@ export default function Footer() {
           >
             <FaLinkedinIn size={16} aria-hidden="true" />
           </a>
+          {PROFILE.telegram && (
+            <a
+              className="icon-btn"
+              href={PROFILE.telegram}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Chat on Telegram"
+              title={`Telegram · ${PROFILE.telegramHandle || 'Chat'}`}
+            >
+              <FaTelegramPlane size={16} aria-hidden="true" />
+            </a>
+          )}
           <a
             className="icon-btn"
             href={`mailto:${PROFILE.email}`}

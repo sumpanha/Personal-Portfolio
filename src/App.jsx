@@ -7,6 +7,7 @@ import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
 import Toast from './components/common/Toast'
 import ScrollProgress from './components/common/ScrollProgress'
+import LoadingScreen from './components/common/LoadingScreen'
 import ProfileHeader from './components/profile/ProfileHeader'
 import ProfileTabs from './components/profile/ProfileTabs'
 import Timeline from './components/profile/Timeline'
@@ -53,6 +54,7 @@ function AppShell() {
 
   return (
     <div className="app-root">
+      <LoadingScreen />
       <ScrollProgress />
       <Navbar />
 

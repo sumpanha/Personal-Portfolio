@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { MessageSquarePlus, Send } from 'lucide-react'
+import { AlertCircle, Loader2, MessageSquarePlus, Send } from 'lucide-react'
 import { useUI } from '../../context/UIContext'
 import Reveal from '../common/Reveal'
 
@@ -25,16 +25,19 @@ const DEFAULT_COMMENTS = [
   },
 ]
 
+function sanitizeComments(list) {
+  if (!Array.isArray(list) || list.length === 0) return DEFAULT_COMMENTS
+  return list.map((entry) => ({
+    ...entry,
+    theme: AVATAR_THEMES.some((item) => item.id === entry.theme) ? entry.theme : 'cobalt',
+  }))
+}
+
 function loadStoredComments() {
   try {
     const raw = window.localStorage.getItem(GUESTBOOK_STORAGE_KEY)
     if (!raw) return DEFAULT_COMMENTS
-    const parsed = JSON.parse(raw)
-    if (!Array.isArray(parsed) || parsed.length === 0) return DEFAULT_COMMENTS
-    return parsed.map((entry) => ({
-      ...entry,
-      theme: AVATAR_THEMES.some((item) => item.id === entry.theme) ? entry.theme : 'cobalt',
-    }))
+    return sanitizeComments(JSON.parse(raw))
   } catch {
     return DEFAULT_COMMENTS
   }
@@ -69,7 +72,25 @@ function formatTimestamp(value) {
 export default function Guestbook() {
   const { showToast } = useUI()
   const [comments, setComments] = useState(loadStoredComments)
-  const [form, setForm] = useState({ name: '', message: '', theme: 'cobalt' })
+  const [form, setForm] = useState({ name: '', message: '', theme: 'cobalt', website: '' })
+  const [backendLive, setBackendLive] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [errorText, setErrorText] = useState('')
+
+  useEffect(() => {
+    const controller = new AbortController()
+    fetch('/api/comments', { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data?.ok || !Array.isArray(data.comments)) return
+        setComments(sanitizeComments(data.comments))
+        setBackendLive(true)
+      })
+      .catch(() => {
+        setBackendLive(false)
+      })
+    return () => controller.abort()
+  }, [])
 
   useEffect(() => {
     try {
@@ -79,24 +100,70 @@ export default function Guestbook() {
     }
   }, [comments])
 
-  const canSubmit = form.name.trim().length > 0 && form.message.trim().length > 0
+  const canSubmit = !submitting && form.name.trim().length > 0 && form.message.trim().length > 0
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault()
+    if (submitting) return
+
     const cleanName = form.name.trim()
     const cleanMessage = form.message.trim()
     if (!cleanName || !cleanMessage) return
-    const entry = {
-      id: `comment-${Date.now()}`,
-      name: cleanName.slice(0, 40),
-      message: cleanMessage.slice(0, 360),
-      theme: form.theme,
-      isAuthor: false,
-      createdAt: new Date().toISOString(),
+
+    setSubmitting(true)
+    setErrorText('')
+
+    try {
+      const response = await fetch('/api/comments', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: cleanName,
+          message: cleanMessage,
+          theme: form.theme,
+          website: form.website,
+        }),
+      })
+      const data = await response.json().catch(() => null)
+
+      if (response.ok && data?.ok) {
+        if (Array.isArray(data.comments)) {
+          setComments(sanitizeComments(data.comments))
+        } else if (data.comment) {
+          setComments((prev) => [data.comment, ...prev])
+        }
+        setBackendLive(true)
+        setForm((prev) => ({ ...prev, name: '', message: '', website: '' }))
+        showToast(
+          data.telegramNotified
+            ? 'Signed! Sum Panha got a Telegram ping.'
+            : 'Thanks for signing the guestbook!',
+        )
+        return
+      }
+
+      if (response.status === 400 || response.status === 429) {
+        setErrorText(data?.error || 'Could not post comment right now.')
+        return
+      }
+
+      throw new Error('Backend error')
+    } catch {
+      // Graceful offline fallback so static previews still work smoothly
+      const entry = {
+        id: `comment-${Date.now()}`,
+        name: cleanName.slice(0, 40),
+        message: cleanMessage.slice(0, 360),
+        theme: form.theme,
+        isAuthor: false,
+        createdAt: new Date().toISOString(),
+      }
+      setComments((prev) => [entry, ...prev])
+      setForm((prev) => ({ ...prev, name: '', message: '', website: '' }))
+      showToast('Signed locally (backend offline).')
+    } finally {
+      setSubmitting(false)
     }
-    setComments((prev) => [entry, ...prev])
-    setForm((prev) => ({ ...prev, name: '', message: '' }))
-    showToast('Thanks for signing the guestbook!')
   }
 
   return (
@@ -108,13 +175,36 @@ export default function Guestbook() {
             Guestbook
           </h2>
           <p className="meta-text">
-            Leave a quick hello — saved locally in your browser for this demo.
+            {backendLive
+              ? 'Leave a quick hello — shared live with visitors & pings my Telegram.'
+              : 'Leave a quick hello — shared via the portfolio API when online.'}
           </p>
         </div>
-        <span className="chip guestbook-count-chip">{comments.length} entries</span>
+        <span className="chip guestbook-count-chip">
+          {backendLive && <span className="guestbook-live-dot" aria-hidden="true" />}
+          {comments.length} {comments.length === 1 ? 'entry' : 'entries'}
+        </span>
       </div>
 
+      {errorText && (
+        <div className="messenger-alert messenger-alert-error guestbook-alert" role="alert">
+          <AlertCircle size={16} aria-hidden="true" />
+          <span>{errorText}</span>
+        </div>
+      )}
+
       <form className="guestbook-form" onSubmit={handleSubmit}>
+        <input
+          type="text"
+          name="website"
+          value={form.website}
+          onChange={(event) => setForm((prev) => ({ ...prev, website: event.target.value }))}
+          className="messenger-hp-field"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+        />
+
         <div className="guestbook-form-row">
           <label className="guestbook-field guestbook-field-name">
             <span className="guestbook-label">Your name</span>
@@ -124,7 +214,11 @@ export default function Guestbook() {
               value={form.name}
               maxLength={40}
               placeholder="e.g. Dara"
-              onChange={(event) => setForm((prev) => ({ ...prev, name: event.target.value }))}
+              disabled={submitting}
+              onChange={(event) => {
+                if (errorText) setErrorText('')
+                setForm((prev) => ({ ...prev, name: event.target.value }))
+              }}
             />
           </label>
           <fieldset className="guestbook-theme-field">
@@ -134,6 +228,7 @@ export default function Guestbook() {
                 <button
                   key={theme.id}
                   type="button"
+                  disabled={submitting}
                   className={`guestbook-swatch gb-avatar-${theme.id} ${
                     form.theme === theme.id ? 'is-selected' : ''
                   }`}
@@ -154,16 +249,29 @@ export default function Guestbook() {
             rows={3}
             value={form.message}
             maxLength={360}
+            disabled={submitting}
             placeholder="Say hi, share feedback, or suggest a project idea…"
-            onChange={(event) => setForm((prev) => ({ ...prev, message: event.target.value }))}
+            onChange={(event) => {
+              if (errorText) setErrorText('')
+              setForm((prev) => ({ ...prev, message: event.target.value }))
+            }}
           />
         </label>
 
         <div className="guestbook-form-footer">
           <span className="meta-text">{form.message.length}/360</span>
           <button type="submit" className="btn btn-primary btn-sm" disabled={!canSubmit}>
-            <Send size={14} aria-hidden="true" />
-            Sign guestbook
+            {submitting ? (
+              <>
+                <Loader2 size={14} className="spin" aria-hidden="true" />
+                Signing…
+              </>
+            ) : (
+              <>
+                <Send size={14} aria-hidden="true" />
+                Sign guestbook
+              </>
+            )}
           </button>
         </div>
       </form>
